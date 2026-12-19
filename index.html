@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>耳から覚える N2 - Unit 01 (Chữ To)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            sage: {
+              50: '#f4f7f2',
+              100: '#e4ede0',
+              200: '#c7d9c0',
+              300: '#a3be98',
+              400: '#7b9f6e',
+              500: '#5d8150',
+              600: '#48663d',
+              700: '#3a5232',
+              800: '#30432a',
+              900: '#283824',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .perspective-1000 { perspective: 1200px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .flashcard-inner { transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); }
+  </style>
+</head>
+<body class="bg-sage-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-sage-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('list')">
+        <div class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center shadow">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-xl font-jp leading-tight">
+            耳から覚える <span class="text-sage-600 dark:text-sage-300">N2</span>
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">
+            Unit 01 • 名詞 A • Bản chữ to
+          </p>
+        </div>
+      </div>
+
+  <div class="flex items-center gap-2">
+    <button onclick="toggleSpeechSpeed()" class="px-3 py-2 rounded-xl bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200 text-xs font-extrabold">
+      <i class="fa-solid fa-gauge-high mr-1"></i><span id="speedLabel">1.0x</span>
+    </button>
+    <button onclick="toggleTheme()" aria-label="Đổi nền sáng tối" class="w-10 h-10 rounded-xl bg-sage-100 dark:bg-slate-800 text-sage-700 dark:text-amber-300 flex items-center justify-center">
+      <i id="themeIcon" class="fa-solid fa-moon"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Tabs -->
+<nav class="max-w-5xl mx-auto px-3 sm:px-6 overflow-x-auto no-scrollbar border-t border-sage-100 dark:border-slate-800">
+  <div class="flex gap-2 py-2 min-w-max">
+    <button onclick="switchTab('list')" data-tab="list" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+      <i class="fa-solid fa-list"></i><span>Danh sách từ</span>
+    </button>
+    <button onclick="switchTab('flashcard')" data-tab="flashcard" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+      <i class="fa-solid fa-clone"></i><span>Flashcard 3D</span>
+    </button>
+    <button onclick="switchTab('bookmarks')" data-tab="bookmarks" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+      <i class="fa-solid fa-bookmark"></i><span>Đã lưu (<span id="bmCount">0</span>)</span>
+    </button>
+  </div>
+</nav>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 dark:bg-sage-100 text-white dark:text-slate-900 px-5 py-3 rounded-2xl shadow-xl text-sm font-bold">
+      <span id="toastMsg">Thông báo</span>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 pb-20 space-y-6">
+
+<!-- DANH SÁCH -->
+<section id="tab-list" class="tab-section space-y-5">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div>
+      <h2 class="text-2xl font-extrabold">Danh sách từ vựng (chữ to)</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Đầy đủ ví dụ, 連 (cụm từ), 合 (từ ghép), 関 (liên quan), 類/対.</p>
+    </div>
+    <div class="relative sm:w-72">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+      <input id="searchInput" oninput="renderList()" type="text" placeholder="Tìm số, Kanji, nghĩa..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-sage-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+    </div>
+  </div>
+
+  <div id="vocabList" class="space-y-5"></div>
+</section>
+
+<!-- FLASHCARD 3D -->
+<section id="tab-flashcard" class="tab-section hidden space-y-5">
+  <div class="flex items-center justify-between">
+    <span id="fcMeta" class="text-sm font-extrabold text-sage-700 dark:text-sage-300">1 / 1</span>
+    <button onclick="shuffleFc()" class="px-4 py-2 rounded-xl bg-sage-200 dark:bg-slate-800 text-sm font-bold">
+      <i class="fa-solid fa-shuffle mr-1"></i>Trộn thẻ
+    </button>
+  </div>
+
+  <div class="perspective-1000 max-w-2xl mx-auto h-[26rem] sm:h-[30rem] cursor-pointer" onclick="flipFc()">
+    <div id="fcInner" class="flashcard-inner relative w-full h-full transform-style-3d">
+      <!-- Mặt trước -->
+      <div class="backface-hidden absolute inset-0 bg-sage-200 dark:bg-sage-900 rounded-3xl border-2 border-sage-300 dark:border-sage-700 shadow-lg p-6 flex flex-col items-center justify-center text-center">
+        <button onclick="event.stopPropagation(); speakCurrentFc();" aria-label="Nghe" class="absolute top-5 right-5 w-12 h-12 rounded-full bg-white/90 dark:bg-slate-900/80 text-sage-700 dark:text-sage-200 flex items-center justify-center shadow">
+          <i class="fa-solid fa-volume-high text-lg"></i>
+        </button>
+        <div id="fcKanji" class="font-jp font-black text-6xl sm:text-8xl text-slate-900 dark:text-white tracking-wide">人生</div>
+        <div id="fcReading" class="font-jp text-2xl sm:text-3xl font-bold text-sage-800 dark:text-sage-200 mt-4">じんせい</div>
+        <div id="fcMeaning" class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-slate-100 mt-3">Cuộc sống</div>
+        <p class="text-xs font-bold text-sage-800/75 dark:text-sage-200/75 mt-6">Chạm để lật xem ví dụ & ghi chú</p>
+      </div>
+
+      <!-- Mặt sau -->
+      <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl border-2 border-sage-400 dark:border-sage-600 shadow-lg p-6 overflow-y-auto space-y-4">
+        <div class="flex items-baseline justify-between border-b border-sage-100 dark:border-slate-800 pb-3">
+          <div>
+            <span id="fcBackKanji" class="font-jp text-3xl font-black">人生</span>
+            <span id="fcBackHanViet" class="ml-2 text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200">NHÂN SINH</span>
+          </div>
+          <span id="fcBackMeaning" class="text-base font-extrabold text-sage-700 dark:text-sage-300">Cuộc sống</span>
+        </div>
+        <div id="fcBackExamples" class="space-y-3"></div>
+        <div id="fcBackExtras" class="space-y-1.5 pt-2 border-t border-sage-100 dark:border-slate-800"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between gap-3 max-w-2xl mx-auto">
+    <button onclick="prevFc()" class="flex-1 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-sage-200 dark:border-slate-700 font-bold">
+      <i class="fa-solid fa-arrow-left mr-2"></i>Trước
+    </button>
+    <button onclick="nextFc()" class="flex-1 py-3.5 rounded-2xl bg-sage-600 text-white font-bold shadow">
+      Sau<i class="fa-solid fa-arrow-right ml-2"></i>
+    </button>
+  </div>
+</section>
+
+<!-- ĐÃ LƯU -->
+<section id="tab-bookmarks" class="tab-section hidden space-y-4">
+  <h2 class="text-2xl font-extrabold">Từ đã lưu</h2>
+  <div id="bmList" class="space-y-4"></div>
+</section>
+  </main>
+
+  <script>
+    // Dữ liệu mẫu đầy đủ cấu trúc (bạn có thể nối thêm từ các trang tiếp theo)
+    const vocabData = [
+      {
+        num: 1, kanji: '人生', reading: 'じんせい', hanViet: 'NHÂN SINH', meaning: 'Cuộc sống',
+        examples: [
+          { jp: '幸せな人生を送る。', vi: 'Sống một cuộc sống hạnh phúc.' },
+          { jp: '人生経験が豊富な人の話は面白い。', vi: 'Câu chuyện của những người có kinh nghiệm sống phong phú rất thú vị.' }
+        ],
+        extras: [
+          { tag: '連', text: '〜を送る：Sống' },
+          { tag: '合', text: '経験：Kinh nghiệm sống、観：Quan điểm sống、一生：Suốt đời、生涯：Cuộc đời' }
+        ]
+      },
+      {
+        num: 2, kanji: '人間', reading: 'にんげん', hanViet: 'NHÂN GIAN', meaning: 'Nhân loại, con người, tình người',
+        examples: [
+          { tag: '①', jp: '人間は皆、平等である。', vi: 'Nhân loại tất cả đều bình đẳng.' },
+          { tag: '①', jp: 'この殺人犯に人間らしい心はないのだろうか。', vi: 'Tên sát nhân này chắc không có trái tim của con người.' },
+          { tag: '②', jp: 'あんな大きな失敗をした社員を首にしない、うちの社長は人間ができている。', vi: 'Không sa thải nhân viên phạm sai lầm nghiêm trọng đến mức đó, giám đốc của chúng ta thật thấu tình đạt lý.' }
+        ],
+        extras: [
+          { tag: '合', text: 'らしい：Giống như con người' },
+          { tag: '類', text: '人：Con người' },
+          { tag: '関', text: '人類：Nhân loại' }
+        ]
+      },
+      {
+        num: 51, kanji: '材料', reading: 'ざいりょう', hanViet: 'TÀI LIỆU', meaning: 'Nguyên liệu, vật liệu, tài liệu',
+        examples: [
+          { tag: '①', jp: 'スーパーへ夕食の材料を買いに行った。', vi: 'Đi siêu thị để mua nguyên liệu nấu ăn cho bữa tối.' },
+          { tag: '②', jp: 'A案がいいのかB案がいいのか、判断の材料が足りない。', vi: 'Vẫn chưa có đủ tài liệu để đánh giá phương án A tốt hay phương án B tốt.' }
+        ],
+        extras: [
+          { tag: '関', text: '原料：Nguyên liệu、素材：Chất liệu' },
+          { tag: '合', text: '判断〜：Tài liệu đánh giá、不安〜：Yếu tố bất an' }
+        ]
+      }
+    ];
+
+    let bookmarks = JSON.parse(localStorage.getItem('mimi_n2_book_bm') || '[]');
+    let speechRate = 1.0;
+    let fcList = [...vocabData];
+    let fcIdx = 0;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('mimi_n2_book_theme') = 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').className = 'fa-solid fa-sun';
+      }
+      switchTab('list');
+      renderList();
+      renderFc();
+      updateBmCount();
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('mimi_n2_book_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    function toggleSpeechSpeed() {
+      const speeds = [1.0, 0.8, 1.2];
+      speechRate = speeds[(speeds.indexOf(speechRate) + 1) % speeds.length];
+      document.getElementById('speedLabel').textContent = `${speechRate.toFixed(1)}x`;
+      showToast(`Tốc độ đọc: ${speechRate.toFixed(1)}x`);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      u.rate = speechRate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 2000);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.className = b.dataset.tab = tab
+          ? 'nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 bg-sage-600 text-white shadow'
+          : 'nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-sage-100 dark:hover:bg-slate-800';
+      });
+      if (tab = 'bookmarks') renderBookmarks();
+    }
+
+    function toggleBookmark(num) {
+      bookmarks = bookmarks.includes(num) ? bookmarks.filter(x => x ! num) : [...bookmarks, num];
+      localStorage.setItem('mimi_n2_book_bm', JSON.stringify(bookmarks));
+      updateBmCount();
+      renderList();
+      renderBookmarks();
+      showToast(bookmarks.includes(num) ? 'Đã lưu từ' : 'Đã bỏ lưu');
+    }
+
+    function updateBmCount() {
+      document.getElementById('bmCount').textContent = bookmarks.length;
+    }
+
+    function renderCardHtml(item) {
+      const isBm = bookmarks.includes(item.num);
+      return `
+        <article class="bg-white dark:bg-slate-900 rounded-3xl border border-sage-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-3 py-1 rounded-full bg-sage-600 text-white text-xs font-extrabold">#${item.num}</span>
+                <span class="px-3 py-1 rounded-full bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200 text-xs font-bold">${item.hanViet}</span>
+              </div>
+              <div class="flex items-baseline gap-3 flex-wrap mt-2">
+                <h3 class="font-jp text-4xl sm:text-5xl font-black tracking-wide">${item.kanji}</h3>
+                <span class="font-jp text-xl sm:text-2xl font-bold text-sage-700 dark:text-sage-300">${item.reading}</span>
+              </div>
+              <p class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100 mt-1">${item.meaning}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="speakText('${item.kanji}')" aria-label="Nghe từ" class="w-11 h-11 rounded-2xl bg-sage-100 dark:bg-slate-800 text-sage-700 dark:text-sage-200 flex items-center justify-center">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+              <button onclick="toggleBookmark(${item.num})" aria-label="Lưu từ" class="w-11 h-11 rounded-2xl ${isBm ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'} flex items-center justify-center">
+                <i class="fa-${isBm ? 'solid' : 'regular'} fa-bookmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            ${item.examples.map(ex => `
+              <div class="p-3.5 rounded-2xl bg-sage-50 dark:bg-slate-800/70 border border-sage-100 dark:border-slate-700/70 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-jp text-base sm:text-lg font-semibold leading-relaxed">
+                    ${ex.tag ? `<span class="text-xs font-extrabold px-2 py-0.5 rounded bg-sage-200 dark:bg-slate-700 mr-1.5">${ex.tag}</span>` : ''}${ex.jp}
+                  </p>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${ex.vi}</p>
+                </div>
+                <button onclick="speakText('${ex.jp}')" aria-label="Nghe ví dụ" class="shrink-0 w-9 h-9 rounded-xl bg-white dark:bg-slate-900 text-sage-700 dark:text-sage-300 shadow-sm flex items-center justify-center">
+                  <i class="fa-solid fa-play text-xs"></i>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          ${item.extras && item.extras.length ? `
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${item.extras.map(ex => `
+                <span class="text-xs sm:text-sm px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                  <strong class="text-sage-700 dark:text-sage-300 mr-1">${ex.tag}</strong>${ex.text}
+                </span>
+              `).join('')}
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderList() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = vocabData.filter(v =>
+        !q ||
+        String(v.num).includes(q) ||
+        v.kanji.toLowerCase().includes(q) ||
+        v.reading.toLowerCase().includes(q) ||
+        v.meaning.toLowerCase().includes(q)
+      );
+      document.getElementById('vocabList').innerHTML = filtered.length
+        ? filtered.map(renderCardHtml).join('')
+        : '<div class="text-center py-12 text-slate-400 font-semibold">Không tìm thấy từ phù hợp.</div>';
+    }
+
+    function renderBookmarks() {
+      const saved = vocabData.filter(v => bookmarks.includes(v.num));
+      document.getElementById('bmList').innerHTML = saved.length
+        ? saved.map(renderCardHtml).join('')
+        : '<div class="text-center py-12 text-slate-400 font-semibold">Chưa có từ nào được lưu.</div>';
+    }
+
+    function renderFc() {
+      const item = fcList[fcIdx];
+      if (!item) return;
+      document.getElementById('fcInner').classList.remove('rotate-y-180');
+      document.getElementById('fcMeta').textContent = `#${item.num} • ${fcIdx + 1} / ${fcList.length}`;
+      document.getElementById('fcKanji').textContent = item.kanji;
+      document.getElementById('fcReading').textContent = item.reading;
+      document.getElementById('fcMeaning').textContent = item.meaning;
+      document.getElementById('fcBackKanji').textContent = item.kanji;
+      document.getElementById('fcBackHanViet').textContent = item.hanViet;
+      document.getElementById('fcBackMeaning').textContent = item.meaning;
+      document.getElementById('fcBackExamples').innerHTML = item.examples.map(ex => `
+        <div class="p-3 rounded-xl bg-sage-50 dark:bg-slate-800">
+          <p class="font-jp text-base font-semibold">${ex.jp}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">${ex.vi}</p>
+        </div>
+      `).join('');
+      document.getElementById('fcBackExtras').innerHTML = (item.extras || []).map(ex => `
+        <p class="text-xs sm:text-sm"><strong class="text-sage-700 dark:text-sage-300">${ex.tag}:</strong> ${ex.text}</p>
+      `).join('');
+    }
+
+    function flipFc() { document.getElementById('fcInner').classList.toggle('rotate-y-180'); }
+    function nextFc() { fcIdx = (fcIdx + 1) % fcList.length; renderFc(); }
+    function prevFc() { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFc(); }
+    function shuffleFc() { fcList = [...vocabData].sort(() => Math.random() - 0.5); fcIdx = 0; renderFc(); showToast('Đã trộn thẻ'); }
+    function speakCurrentFc() { if (fcList[fcIdx]) speakText(fcList[fcIdx].kanji); }
+  </script>
+
+</body>
+</html>
+
