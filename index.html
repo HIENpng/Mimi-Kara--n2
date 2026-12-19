@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="vi" class="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>耳から覚える N2 - Unit 01 (Chữ To)</title>
+  <title>耳から覚える N2 - Unit 01 (Chữ To + Trắc Nghiệm)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -86,6 +85,9 @@
     <button onclick="switchTab('flashcard')" data-tab="flashcard" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
       <i class="fa-solid fa-clone"></i><span>Flashcard 3D</span>
     </button>
+    <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+      <i class="fa-solid fa-pen-to-square"></i><span>Trắc nghiệm</span>
+    </button>
     <button onclick="switchTab('bookmarks')" data-tab="bookmarks" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
       <i class="fa-solid fa-bookmark"></i><span>Đã lưu (<span id="bmCount">0</span>)</span>
     </button>
@@ -114,7 +116,6 @@
       <input id="searchInput" oninput="renderList()" type="text" placeholder="Tìm số, Kanji, nghĩa..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-sage-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
     </div>
   </div>
-
   <div id="vocabList" class="space-y-5"></div>
 </section>
 
@@ -129,7 +130,6 @@
 
   <div class="perspective-1000 max-w-2xl mx-auto h-[26rem] sm:h-[30rem] cursor-pointer" onclick="flipFc()">
     <div id="fcInner" class="flashcard-inner relative w-full h-full transform-style-3d">
-      <!-- Mặt trước -->
       <div class="backface-hidden absolute inset-0 bg-sage-200 dark:bg-sage-900 rounded-3xl border-2 border-sage-300 dark:border-sage-700 shadow-lg p-6 flex flex-col items-center justify-center text-center">
         <button onclick="event.stopPropagation(); speakCurrentFc();" aria-label="Nghe" class="absolute top-5 right-5 w-12 h-12 rounded-full bg-white/90 dark:bg-slate-900/80 text-sage-700 dark:text-sage-200 flex items-center justify-center shadow">
           <i class="fa-solid fa-volume-high text-lg"></i>
@@ -140,7 +140,6 @@
         <p class="text-xs font-bold text-sage-800/75 dark:text-sage-200/75 mt-6">Chạm để lật xem ví dụ & ghi chú</p>
       </div>
 
-      <!-- Mặt sau -->
       <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl border-2 border-sage-400 dark:border-sage-600 shadow-lg p-6 overflow-y-auto space-y-4">
         <div class="flex items-baseline justify-between border-b border-sage-100 dark:border-slate-800 pb-3">
           <div>
@@ -165,6 +164,69 @@
   </div>
 </section>
 
+<!-- TRẮC NGHIỆM -->
+<section id="tab-quiz" class="tab-section hidden space-y-5">
+  <div id="quizSetup" class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-sage-200 dark:border-slate-800 p-6 sm:p-8 space-y-5 shadow-sm">
+    <div class="text-center space-y-2">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-sage-100 dark:bg-sage-900/60 text-sage-700 dark:text-sage-300 flex items-center justify-center text-2xl">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <h2 class="text-2xl font-extrabold">Trắc nghiệm từ vựng</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Chọn nghĩa tiếng Việt đúng cho từ Kanji.</p>
+    </div>
+
+    <div class="space-y-3">
+      <label class="block text-sm font-bold">Số lượng câu hỏi:</label>
+      <select id="quizCount" class="w-full px-4 py-3 rounded-xl bg-sage-50 dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-sm font-semibold">
+        <option value="all">Tất cả từ hiện có</option>
+        <option value="5">5 câu nhanh</option>
+        <option value="10">10 câu</option>
+      </select>
+    </div>
+
+    <button onclick="startQuiz()" class="w-full py-3.5 rounded-2xl bg-sage-600 text-white font-bold text-base shadow hover:bg-sage-700 transition">
+      Bắt đầu trắc nghiệm
+    </button>
+  </div>
+
+  <div id="quizPlay" class="hidden max-w-2xl mx-auto space-y-4">
+    <div class="flex items-center justify-between text-sm font-extrabold">
+      <span>Câu <span id="qIndex">1</span> / <span id="qTotal">3</span></span>
+      <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">Điểm: <span id="qScore">0</span></span>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-sage-200 dark:border-slate-800 p-6 sm:p-8 text-center space-y-2 shadow-sm">
+      <div class="flex items-center justify-center gap-3">
+        <h3 id="qKanji" class="font-jp text-5xl sm:text-6xl font-black">人生</h3>
+        <button onclick="speakQuizWord()" aria-label="Nghe câu hỏi" class="w-11 h-11 rounded-full bg-sage-100 dark:bg-slate-800 text-sage-700 dark:text-sage-200 flex items-center justify-center">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+      </div>
+      <p id="qReading" class="font-jp text-lg font-bold text-sage-700 dark:text-sage-300">じんせい</p>
+    </div>
+
+    <div id="qOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+    <div id="qExplain" class="hidden rounded-2xl p-4 border text-sm space-y-1"></div>
+
+    <div class="flex justify-end">
+      <button id="qNextBtn" onclick="nextQuiz()" class="hidden px-6 py-3 rounded-2xl bg-sage-600 text-white font-bold text-sm shadow">
+        Câu tiếp theo <i class="fa-solid fa-arrow-right ml-1"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="quizEnd" class="hidden max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-sage-200 dark:border-slate-800 p-8 text-center space-y-4 shadow-sm">
+    <i class="fa-solid fa-trophy text-4xl text-amber-500"></i>
+    <h3 class="text-2xl font-extrabold">Hoàn thành!</h3>
+    <p id="qFinal" class="text-4xl font-black text-sage-600 dark:text-sage-300">0 / 0</p>
+    <div class="flex justify-center gap-3 pt-2">
+      <button onclick="resetQuiz()" class="px-6 py-3 rounded-2xl bg-sage-600 text-white font-bold text-sm">Làm lại</button>
+      <button onclick="switchTab('list')" class="px-6 py-3 rounded-2xl bg-sage-100 dark:bg-slate-800 font-bold text-sm">Về danh sách</button>
+    </div>
+  </div>
+</section>
+
 <!-- ĐÃ LƯU -->
 <section id="tab-bookmarks" class="tab-section hidden space-y-4">
   <h2 class="text-2xl font-extrabold">Từ đã lưu</h2>
@@ -173,7 +235,6 @@
   </main>
 
   <script>
-    // Dữ liệu mẫu đầy đủ cấu trúc (bạn có thể nối thêm từ các trang tiếp theo)
     const vocabData = [
       {
         num: 1, kanji: '人生', reading: 'じんせい', hanViet: 'NHÂN SINH', meaning: 'Cuộc sống',
@@ -217,6 +278,11 @@
     let fcList = [...vocabData];
     let fcIdx = 0;
 
+    let qPool = [];
+    let qIdx = 0;
+    let qScore = 0;
+    let qAnswered = false;
+
     window.addEventListener('DOMContentLoaded', () => {
       if (localStorage.getItem('mimi_n2_book_theme') = 'dark') {
         document.documentElement.classList.add('dark');
@@ -229,8 +295,7 @@
     });
 
     function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
+      const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('mimi_n2_book_theme', isDark ? 'dark' : 'light');
       document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
     }
@@ -340,11 +405,7 @@
     function renderList() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
       const filtered = vocabData.filter(v =>
-        !q ||
-        String(v.num).includes(q) ||
-        v.kanji.toLowerCase().includes(q) ||
-        v.reading.toLowerCase().includes(q) ||
-        v.meaning.toLowerCase().includes(q)
+        !q || String(v.num).includes(q) || v.kanji.toLowerCase().includes(q) || v.reading.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q)
       );
       document.getElementById('vocabList').innerHTML = filtered.length
         ? filtered.map(renderCardHtml).join('')
@@ -385,8 +446,86 @@
     function prevFc() { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFc(); }
     function shuffleFc() { fcList = [...vocabData].sort(() => Math.random() - 0.5); fcIdx = 0; renderFc(); showToast('Đã trộn thẻ'); }
     function speakCurrentFc() { if (fcList[fcIdx]) speakText(fcList[fcIdx].kanji); }
+
+    // Quiz
+    function startQuiz() {
+      const val = document.getElementById('quizCount').value;
+      const shuffled = [...vocabData].sort(() => Math.random() - 0.5);
+      qPool = val = 'all' ? shuffled : shuffled.slice(0, Math.min(Number(val), shuffled.length));
+      qIdx = 0;
+      qScore = 0;
+      document.getElementById('quizSetup').classList.add('hidden');
+      document.getElementById('quizEnd').classList.add('hidden');
+      document.getElementById('quizPlay').classList.remove('hidden');
+      document.getElementById('qTotal').textContent = qPool.length;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      qAnswered = false;
+      const cur = qPool[qIdx];
+      document.getElementById('qIndex').textContent = qIdx + 1;
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qKanji').textContent = cur.kanji;
+      document.getElementById('qReading').textContent = cur.reading;
+      document.getElementById('qExplain').classList.add('hidden');
+      document.getElementById('qNextBtn').classList.add('hidden');
+
+      const distractors = vocabData.filter(v => v.num ! cur.num).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [cur, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById('qOptions').innerHTML = opts.map((o, i) => `
+        <button onclick="answerQuiz(this, ${o.num}, ${cur.num})" class="q-opt text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-sage-200 dark:border-slate-800 font-bold text-sm sm:text-base hover:border-sage-500 transition flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200 text-xs font-extrabold flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span>
+          <span>${o.meaning}</span>
+        </button>
+      `).join('');
+    }
+
+    function answerQuiz(btn, chosen, right) {
+      if (qAnswered) return;
+      qAnswered = true;
+      document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+      const cur = qPool[qIdx];
+      const ex = document.getElementById('qExplain');
+
+      if (chosen === right) {
+        qScore;
+        document.getElementById('qScore').textContent = qScore;
+        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+        ex.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/30 text-sm space-y-1';
+        ex.innerHTML = `<p class="font-extrabold text-emerald-700 dark:text-emerald-300">Chính xác!</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
+      } else {
+        btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+        ex.className = 'rounded-2xl p-4 border border-rose-200 bg-rose-50 dark:bg-rose-950/30 text-sm space-y-1';
+        ex.innerHTML = `<p class="font-extrabold text-rose-700 dark:text-rose-300">Đáp án đúng: ${cur.meaning}</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
+      }
+      ex.classList.remove('hidden');
+      document.getElementById('qNextBtn').classList.remove('hidden');
+    }
+
+    function nextQuiz() {
+      qIdx;
+      if (qIdx < qPool.length) {
+        renderQuiz();
+      } else {
+        document.getElementById('quizPlay').classList.add('hidden');
+        document.getElementById('quizEnd').classList.remove('hidden');
+        document.getElementById('qFinal').textContent = `${qScore} / ${qPool.length}`;
+      }
+    }
+
+    function resetQuiz() {
+      document.getElementById('quizEnd').classList.add('hidden');
+      document.getElementById('quizSetup').classList.remove('hidden');
+    }
+
+    function speakQuizWord() {
+      if (qPool[qIdx]) speakText(qPool[qIdx].kanji);
+    }
   </script>
 
 </body>
 </html>
+
 
