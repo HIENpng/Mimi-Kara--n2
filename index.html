@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>耳から覚える N2 - Unit 01 (Chữ To + Trắc Nghiệm)</title>
+  <title>耳から覚える N2 - Từ Vựng (Chữ To + Trắc Nghiệm)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -61,7 +61,7 @@
             耳から覚える <span class="text-sage-600 dark:text-sage-300">N2</span>
           </h1>
           <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">
-            Unit 01 • 名詞 A • Audio Chuẩn iPad
+            Unit 01–02 • Audio Chuẩn iPad • <span id="headerCount">0</span> từ
           </p>
         </div>
       </div>
@@ -178,10 +178,10 @@
         <div class="space-y-3">
           <label class="block text-sm font-bold">Số lượng câu hỏi:</label>
           <select id="quizCount" class="w-full px-4 py-3 rounded-xl bg-sage-50 dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-sm font-semibold">
-            <option value="all">Tất cả từ hiện có</option>
-            <option value="5">5 câu nhanh</option>
             <option value="10">10 câu</option>
             <option value="20">20 câu</option>
+            <option value="30">30 câu</option>
+            <option value="all">Tất cả từ hiện có</option>
           </select>
         </div>
 
@@ -238,139 +238,241 @@
 
   <script>
     const vocabData = [
-      {
-        num: 1, kanji: '人生', reading: 'じんせい', hanViet: 'NHÂN SINH', meaning: 'Cuộc sống',
-        examples: [
-          { jp: '幸せな人生を送る。', vi: 'Sống một cuộc sống hạnh phúc.' },
-          { jp: '人生経験が豊富な人の話は面白い。', vi: 'Câu chuyện của những người có kinh nghiệm sống phong phú rất thú vị.' }
-        ],
-        extras: [
-          { tag: '連', text: '〜を送る：Sống' },
-          { tag: '合', text: '経験：Kinh nghiệm sống、観：Quan điểm sống、一生：Suốt đời、生涯：Cuộc đời' }
-        ]
-      },
-      {
-        num: 2, kanji: '人間', reading: 'にんげん', hanViet: 'NHÂN GIAN', meaning: 'Nhân loại, con người, tình người',
-        examples: [
-          { tag: '①', jp: '人間は皆、平等である。', vi: 'Nhân loại tất cả đều bình đẳng.' },
-          { tag: '①', jp: 'この殺人犯に人間らしい心はないのだろうか。', vi: 'Tên sát nhân này chắc không có trái tim của con người.' },
-          { tag: '②', jp: 'あんな大きな失敗をした社員を首にしない、うちの社長は人間ができている。', vi: 'Không sa thải nhân viên phạm sai lầm nghiêm trọng đến mức đó, giám đốc của chúng ta thật thấu tình đạt lý.' }
-        ],
-        extras: [
-          { tag: '合', text: 'らしい：Giống như con người' },
-          { tag: '類', text: '人：Con người' },
-          { tag: '関', text: '人類：Nhân loại' }
-        ]
-      },
-      { num: 32, kanji: '石', reading: 'いし', hanViet: 'THẠCH', meaning: 'Hòn đá, viên sỏi', examples: [{ jp: '道端に大きな石がある。', vi: 'Có một hòn đá lớn bên vệ đường.' }], extras: [] },
-      { num: 33, kanji: '材料', reading: 'ざいりょう', hanViet: 'TÀI LIỆU', meaning: 'Nguyên liệu, vật liệu', examples: [{ jp: '料理の材料を買いに行く。', vi: 'Đi mua nguyên liệu nấu ăn.' }], extras: [] },
-      { num: 36, kanji: '日当たり', reading: 'ひあたり', hanViet: 'NHẬT ĐƯƠNG', meaning: 'Sự đón nắng, ánh nắng chiếu vào', examples: [{ jp: 'この部屋は日当たりがいい。', vi: 'Căn phòng này đón nắng rất tốt.' }], extras: [] },
-      { num: 37, kanji: '空', reading: 'そら', hanViet: 'KHÔNG', meaning: 'Bầu trời', examples: [{ jp: '今日は空が青く澄んでいる。', vi: 'Hôm nay bầu trời xanh trong.' }], extras: [] },
-      { num: 38, kanji: '斜め', reading: 'ななめ', hanViet: 'TÀ', meaning: 'Nghiêng, chéo', examples: [{ jp: '絵を斜めに飾る。', vi: 'Treo bức tranh hơi nghiêng.' }], extras: [] },
-      { num: 40, kanji: '臨時', reading: 'りんじ', hanViet: 'LÂM THỜI', meaning: 'Lâm thời, tạm thời, đột xuất', examples: [{ jp: '臨時の会議を開く。', vi: 'Tổ chức cuộc họp đột xuất.' }], extras: [] },
-      { num: 41, kanji: '(お)世辞', reading: 'おせじ', hanViet: 'THẾ TỪ', meaning: 'Lời khen xã giao, lời nịnh', examples: [{ jp: 'お世辞を言うのが上手だ。', vi: 'Nói lời khen xã giao rất khéo.' }], extras: [] },
-      { num: 42, kanji: '話題', reading: 'わだい', hanViet: 'THOẠI ĐỀ', meaning: 'Chủ đề câu chuyện', examples: [{ jp: 'その映画は今話題になっている。', vi: 'Bộ phim đó hiện đang là chủ đề bàn tán.' }], extras: [] },
-      { num: 42, kanji: '言い訳', reading: 'いいわけ', hanViet: 'NGÔN DỊCH', meaning: 'Lời bào chữa, biện minh', examples: [{ jp: '遅刻の言い訳をする。', vi: 'Biện minh cho việc đi muộn.' }], extras: [] },
-      { num: 43, kanji: '司会', reading: 'しかい', hanViet: 'TƯ HỘI', meaning: 'Người dẫn chương trình, MC', examples: [{ jp: '結婚式の司会を頼まれた。', vi: 'Được nhờ làm MC cho đám cưới.' }], extras: [] },
-      { num: 43, kanji: '尊敬', reading: 'そんけい', hanViet: 'TÔN KÍNH', meaning: 'Tôn trọng, kính trọng', examples: [{ jp: '先生を心から尊敬している。', vi: 'Kính trọng thầy giáo từ tận đáy lòng.' }], extras: [] },
-      { num: 44, kanji: '娯楽', reading: 'ごらく', hanViet: 'NGU LẠC', meaning: 'Giải trí, thú vui', examples: [{ jp: '映画は代表的な娯楽の一つだ。', vi: 'Xem phim là một trong những thú giải trí tiêu biểu.' }], extras: [] },
-      { num: 44, kanji: '秘密', reading: 'ひみつ', hanViet: 'BÍ MẬT', meaning: 'Bí mật', examples: [{ jp: '二人だけの秘密を守る。', vi: 'Giữ bí mật của riêng hai người.' }], extras: [] },
-      { num: 45, kanji: '履歴', reading: 'りれき', hanViet: 'LÝ LỊCH', meaning: 'Lý lịch, lịch sử', examples: [{ jp: '履歴書を提出する。', vi: 'Nộp sơ yếu lý lịch.' }], extras: [] },
-      { num: 46, kanji: '歓迎', reading: 'かんげい', hanViet: 'HOAN NGHÊNH', meaning: 'Hoan nghênh, chào đón', examples: [{ jp: '新入社員を歓迎する。', vi: 'Chào đón nhân viên mới.' }], extras: [] },
-      { num: 46, kanji: '謙遜', reading: 'けんそん', hanViet: 'KHIÊM TỐN', meaning: 'Khiêm tốn', examples: [{ jp: '彼は褒められても謙遜する。', vi: 'Anh ấy dù được khen vẫn khiêm tốn.' }], extras: [] },
-      { num: 47, kanji: '期待', reading: 'きたい', hanViet: 'KỲ ĐÃI', meaning: 'Kỳ vọng, mong đợi', examples: [{ jp: '彼の活躍に期待している。', vi: 'Đang kỳ vọng vào sự tỏa sáng của anh ấy.' }], extras: [] },
-      { num: 48, kanji: '苦労', reading: 'くろう', hanViet: 'KHỔ LAO', meaning: 'Vất vả, gian khổ', examples: [{ jp: '若いころに苦労した。', vi: 'Hồi trẻ đã trải qua nhiều vất vả.' }], extras: [] },
-      { num: 49, kanji: '意志/意思', reading: 'いし', hanViet: 'Ý CHÍ / Ý TƯ', meaning: 'Ý chí / ý định', examples: [{ jp: '強い意志を持って目標に向かう。', vi: 'Mang ý chí mạnh mẽ hướng tới mục tiêu.' }], extras: [] },
-      { num: 50, kanji: '名簿', reading: 'めいぼ', hanViet: 'DANH BỘ', meaning: 'Danh sách tên, sổ điểm danh', examples: [{ jp: '参加者の名簿を作成する。', vi: 'Lập danh sách người tham gia.' }], extras: [] },
-      { num: 50, kanji: '感情', reading: 'かんじょう', hanViet: 'CẢM TÌNH', meaning: 'Cảm xúc, tình cảm', examples: [{ jp: '感情を顔に出さない。', vi: 'Không để lộ cảm xúc ra khuôn mặt.' }], extras: [] },
-      { num: 67, kanji: '窓口', reading: 'まどぐち', hanViet: 'SONG KHẨU', meaning: 'Quầy giao dịch, cửa bán vé', examples: [{ jp: '駅の窓口で切符を買う。', vi: 'Mua vé ở quầy giao dịch nhà ga.' }], extras: [] },
-      { num: 68, kanji: '手続き', reading: 'てつづき', hanViet: 'THỦ TỤC', meaning: 'Thủ tục', examples: [{ jp: '入社の手続きを済ませる。', vi: 'Hoàn tất thủ tục vào công ty.' }], extras: [] },
-      { num: 70, kanji: '駐車', reading: 'ちゅうしゃ', hanViet: 'TRÚ XA', meaning: 'Đậu xe, đỗ xe', examples: [{ jp: 'ここに駐車しないでください。', vi: 'Xin đừng đỗ xe ở đây.' }], extras: [] },
-      { num: 71, kanji: '違反', reading: 'いはん', hanViet: 'VI PHẢN', meaning: 'Vi phạm', examples: [{ jp: '交通違反で罰金を払った。', vi: 'Bị phạt tiền vì vi phạm giao thông.' }], extras: [] },
-      { num: 72, kanji: '平日', reading: 'へいじつ', hanViet: 'BÌNH NHẬT', meaning: 'Ngày thường (trừ cuối tuần, lễ)', examples: [{ jp: '平日は毎日会社に行く。', vi: 'Ngày thường ngày nào cũng đi làm.' }], extras: [] },
-      { num: 73, kanji: '日付', reading: 'ひづけ', hanViet: 'NHẬT PHỤ', meaning: 'Ngày tháng năm', examples: [{ jp: '書類に日付を記入する。', vi: 'Điền ngày tháng vào tài liệu.' }], extras: [] },
-      { num: 74, kanji: '日中', reading: 'にっちゅう', hanViet: 'NHẬT TRUNG', meaning: 'Ban ngày', examples: [{ jp: '夏の日中はとても暑い。', vi: 'Ban ngày mùa hè rất nóng.' }], extras: [] },
-      { num: 75, kanji: '日程', reading: 'にってい', hanViet: 'NHẬT TRÌNH', meaning: 'Lịch trình', examples: [{ jp: '旅行の日程を調整する。', vi: 'Điều chỉnh lịch trình chuyến du lịch.' }], extras: [] },
-      { num: 76, kanji: '日帰り', reading: 'ひがえり', hanViet: 'NHẬT QUY', meaning: 'Đi về trong ngày', examples: [{ jp: '箱根へ日帰り旅行に行く。', vi: 'Đi du lịch Hakone về trong ngày.' }], extras: [] },
-      { num: 77, kanji: '順序', reading: 'じゅんじょ', hanViet: 'THUẬN TỰ', meaning: 'Thứ tự, trình tự', examples: [{ jp: '順序よく並べてください。', vi: 'Hãy xếp theo đúng thứ tự.' }], extras: [] },
-      { num: 78, kanji: '時期', reading: 'じき', hanViet: 'THỜI KỲ', meaning: 'Thời kỳ, mùa, thời điểm', examples: [{ jp: '引っ越しにいい時期だ。', vi: 'Đây là thời điểm tốt để chuyển nhà.' }], extras: [] },
-      { num: 79, kanji: '現在', reading: 'げんざい', hanViet: 'HIỆN TẠI', meaning: 'Hiện tại, bây giờ', examples: [{ jp: '現在は大阪に住んでいる。', vi: 'Hiện tại đang sống ở Osaka.' }], extras: [] },
-      { num: 81, kanji: '費用', reading: 'ひよう', hanViet: 'PHÍ DỤNG', meaning: 'Chi phí', examples: [{ jp: '修理にかなりの費用がかかった。', vi: 'Việc sửa chữa tốn khá nhiều chi phí.' }], extras: [] },
-      { num: 82, kanji: '赤字', reading: 'あかじ', hanViet: 'XÍCH TỰ', meaning: 'Lỗ, thâm hụt', examples: [{ jp: '今月の家計は赤字だ。', vi: 'Chi tiêu gia đình tháng này bị thâm hụt.' }], extras: [] },
-      { num: 83, kanji: '経費', reading: 'けいひ', hanViet: 'KINH PHÍ', meaning: 'Kinh phí', examples: [{ jp: '出張の交通費は経費で落ちる。', vi: 'Tiền đi lại công tác được tính vào kinh phí.' }], extras: [] },
-      { num: 84, kanji: '勘定', reading: 'かんじょう', hanViet: 'KHÁM ĐỊNH', meaning: 'Tính tiền, thanh toán', examples: [{ jp: 'すみません、お勘定をお願いします。', vi: 'Xin lỗi, cho tôi tính tiền.' }], extras: [] },
-      { num: 85, kanji: '弁償', reading: 'べんしょう', hanViet: 'BIỆN THƯỜNG', meaning: 'Bồi thường, đền bù', examples: [{ jp: '壊した物を弁償する。', vi: 'Đền bù món đồ đã làm hỏng.' }], extras: [] },
-      { num: 85, kanji: '無料', reading: 'むりょう', hanViet: 'VÔ LIỆU', meaning: 'Miễn phí', examples: [{ jp: '入場料は無料です。', vi: 'Vé vào cửa là miễn phí.' }], extras: [] },
-      { num: 86, kanji: '請求', reading: 'せいきゅう', hanViet: 'THỈNH CẦU', meaning: 'Yêu cầu thanh toán, đòi tiền', examples: [{ jp: '毎月電気代が請求される。', vi: 'Hàng tháng đều bị gửi hóa đơn đòi tiền điện.' }], extras: [] },
-      { num: 87, kanji: '合計', reading: 'ごうけい', hanViet: 'HỢP KẾ', meaning: 'Tổng cộng', examples: [{ jp: '合計金額を確認する。', vi: 'Xác nhận tổng số tiền.' }], extras: [] },
-      { num: 88, kanji: '割引', reading: 'わりびき', hanViet: 'CÁT DẪN', meaning: 'Giảm giá, chiết khấu', examples: [{ jp: '学生割引が使える。', vi: 'Có thể dùng giảm giá cho học sinh.' }], extras: [] },
-      { num: 89, kanji: '現金', reading: 'げんきん', hanViet: 'HIỆN KIM', meaning: 'Tiền mặt', examples: [{ jp: '現金で支払う。', vi: 'Thanh toán bằng tiền mặt.' }], extras: [] },
-      { num: 90, kanji: '定価', reading: 'ていか', hanViet: 'ĐỊNH GIÁ', meaning: 'Giá niêm yết', examples: [{ jp: '定価の半額で買った。', vi: 'Mua với giá bằng một nửa giá niêm yết.' }], extras: [] },
-      { num: 91, kanji: 'お負け', reading: 'おまけ', hanViet: 'PHỤ', meaning: 'Hàng tặng kèm, sự bớt giá', examples: [{ jp: 'お負けにリンゴを1個くれた。', vi: 'Được tặng kèm thêm 1 quả táo.' }], extras: [] },
-      { num: 91, kanji: '利益', reading: 'りえき', hanViet: 'LỢI ÍCH', meaning: 'Lợi nhuận, lợi ích', examples: [{ jp: '今年の利益は大きく伸びた。', vi: 'Lợi nhuận năm nay tăng trưởng mạnh.' }], extras: [] },
-      { num: 92, kanji: '予算', reading: 'よさん', hanViet: 'DỰ TOÁN', meaning: 'Ngân sách, dự toán', examples: [{ jp: '旅行の予算を決める。', vi: 'Quyết định ngân sách cho chuyến du lịch.' }], extras: [] },
-      { num: 93, kanji: '収入', reading: 'しゅうにゅう', hanViet: 'THU NHẬP', meaning: 'Thu nhập', examples: [{ jp: '収入と支出のバランスをとる。', vi: 'Cân bằng giữa thu nhập và chi tiêu.' }], extras: [] },
-      { num: 94, kanji: '支出', reading: 'ししゅつ', hanViet: 'CHI XUẤT', meaning: 'Chi tiêu, khoản chi', examples: [{ jp: '今月の支出が増えた。', vi: 'Chi tiêu tháng này đã tăng lên.' }], extras: [] },
-      { num: 95, kanji: '徒歩', reading: 'とほ', hanViet: 'ĐỒ BỘ', meaning: 'Đi bộ', examples: [{ jp: '駅から自宅まで徒歩5分だ。', vi: 'Từ ga về nhà đi bộ mất 5 phút.' }], extras: [] },
-      { num: 97, kanji: '景気', reading: 'けいき', hanViet: 'CẢNH KHÍ', meaning: 'Tình hình kinh tế, cảnh khí', examples: [{ jp: '最近は景気がよくなっている。', vi: 'Gần đây tình hình kinh tế đang tốt lên.' }], extras: [] },
-      { num: 98, kanji: '募金', reading: 'ぼきん', hanViet: 'MỘ KIM', meaning: 'Quyên góp tiền', examples: [{ jp: '被災地のために募金する。', vi: 'Quyên góp tiền cho vùng bị thiên tai.' }], extras: [] },
-      { num: 99, kanji: '募集', reading: 'ぼしゅう', hanViet: 'MỘ TẬP', meaning: 'Tuyển dụng, chiêu mộ', examples: [{ jp: 'アルバイトを募集している。', vi: 'Đang tuyển nhân viên làm thêm.' }], extras: [] },
-      { num: 100, kanji: '価値', reading: 'かち', hanViet: 'GIÁ TRỊ', meaning: 'Giá trị', examples: [{ jp: 'この本は読む価値がある。', vi: 'Cuốn sách này rất đáng đọc.' }], extras: [] },
-      { num: 101, kanji: '気付く', reading: 'きづく', hanViet: 'KHÍ PHỤ', meaning: 'Nhận ra, để ý thấy', examples: [{ jp: '忘れ物にやっと気付いた。', vi: 'Cuối cùng cũng nhận ra đồ bỏ quên.' }], extras: [] },
-      { num: 102, kanji: '疑う', reading: 'うたがう', hanViet: 'NGHI', meaning: 'Nghi ngờ', examples: [{ jp: '彼の言葉を疑う。', vi: 'Nghi ngờ lời nói của anh ấy.' }], extras: [] },
-      { num: 103, kanji: '嫌う', reading: 'きらう', hanViet: 'HIỀM', meaning: 'Ghét, không thích', examples: [{ jp: '多くの人が嘘を嫌う。', vi: 'Nhiều người ghét sự dối trá.' }], extras: [] },
-      { num: 103, kanji: '願う', reading: 'ねがう', hanViet: 'NGUYỆN', meaning: 'Cầu mong, ước nguyện', examples: [{ jp: '家族の健康を願う。', vi: 'Cầu mong sức khỏe cho gia đình.' }], extras: [] },
-      { num: 104, kanji: '好む', reading: 'このむ', hanViet: 'HẢO', meaning: 'Thích, ưa chuộng', examples: [{ jp: '静かな場所を好む。', vi: 'Thích những nơi yên tĩnh.' }], extras: [] },
-      { num: 104, kanji: '甘える', reading: 'あまえる', hanViet: 'CAM', meaning: 'Làm nũng, dựa dẫm', examples: [{ jp: '子供が母親に甘える。', vi: 'Đứa trẻ làm nũng mẹ.' }], extras: [] },
-      { num: 105, kanji: '悲しむ', reading: 'かなしむ', hanViet: 'BI', meaning: 'Đau buồn, thương tiếc', examples: [{ jp: '別れを悲しむ。', vi: 'Buồn bã trước cuộc chia tay.' }], extras: [] },
-      { num: 106, kanji: 'がっかりする', reading: 'がっかりする', hanViet: 'KANA', meaning: 'Thất vọng, chán nản', examples: [{ jp: '試合に負けてがっかりした。', vi: 'Thất vọng vì thua trận đấu.' }], extras: [] },
-      { num: 108, kanji: '苦しむ', reading: 'くるしむ', hanViet: 'KHỔ', meaning: 'Đau khổ, khổ sở', examples: [{ jp: '花粉症に苦しむ。', vi: 'Khổ sở vì bệnh dị ứng phấn hoa.' }], extras: [] },
-      { num: 111, kanji: '励ます', reading: 'はげます', hanViet: 'LỆ', meaning: 'Động viên, khích lệ', examples: [{ jp: '落ち込んだ友達を励ます。', vi: 'Động viên người bạn đang chán nản.' }], extras: [] },
-      { num: 112, kanji: 'うなずく', reading: 'うなずく', hanViet: 'HẠM', meaning: 'Gật đầu', examples: [{ jp: '彼は黙ってうなずいた。', vi: 'Anh ấy im lặng gật đầu.' }], extras: [] },
-      { num: 113, kanji: '張り切る', reading: 'はりきる', hanViet: 'TRƯƠNG THIẾT', meaning: 'Hăng hái, phấn chấn', examples: [{ jp: '新しい仕事に張り切っている。', vi: 'Rất hăng hái với công việc mới.' }], extras: [] },
-      { num: 114, kanji: '威張る', reading: 'いばる', hanViet: 'UY TRƯƠNG', meaning: 'Kiêu căng, lên mặt, khoe khoang', examples: [{ jp: '少し成功したからといって威張るな。', vi: 'Đừng mới thành công chút đã lên mặt.' }], extras: [] },
-      { num: 115, kanji: '怒鳴る', reading: 'どなる', hanViet: 'NỘ MINH', meaning: 'Quát tháo, gào thét', examples: [{ jp: '大きな声で怒鳴る。', vi: 'Quát tháo bằng giọng rất lớn.' }], extras: [] },
-      { num: 116, kanji: '暴れる', reading: 'あばれる', hanViet: 'BẠO', meaning: 'Nổi loạn, quậy phá, lồng lên', examples: [{ jp: '子供が部屋の中で暴れている。', vi: 'Trẻ con đang quậy phá trong phòng.' }], extras: [] },
-      { num: 117, kanji: 'しゃがむ', reading: 'しゃがむ', hanViet: 'KANA', meaning: 'Ngồi xổm', examples: [{ jp: '地面にしゃがんで花を見る。', vi: 'Ngồi xổm xuống đất ngắm hoa.' }], extras: [] },
-      { num: 118, kanji: 'どく', reading: 'どく', hanViet: 'THOÁI', meaning: 'Tránh ra, dẹp sang một bên', examples: [{ jp: '危ないから道からどいてください。', vi: 'Nguy hiểm nên hãy tránh khỏi đường.' }], extras: [] },
-      { num: 119, kanji: 'どける', reading: 'どける', hanViet: 'THOÁI', meaning: 'Dọn ra, gạt sang một bên', examples: [{ jp: '邪魔な箱をどける。', vi: 'Dọn cái hộp vướng đường ra chỗ khác.' }], extras: [] },
-      { num: 120, kanji: 'かぶる', reading: 'かぶる', hanViet: 'BỊ', meaning: 'Đội (mũ), phủ lên', examples: [{ jp: '帽子をかぶって出かける。', vi: 'Đội mũ rồi đi ra ngoài.' }], extras: [] },
-      { num: 121, kanji: 'かぶせる', reading: 'かぶせる', hanViet: 'BỊ', meaning: 'Đội cho, trùm lên, đậy lên', examples: [{ jp: '子供に毛布をかぶせる。', vi: 'Đắp/trùm chăn lên cho con.' }], extras: [] },
-      { num: 122, kanji: 'かじる', reading: 'かじる', hanViet: 'KANA', meaning: 'Gặm, cắn (nhỏ), học sơ qua', examples: [{ jp: 'リンゴを丸ごとガブリとかじる。', vi: 'Cắn cả quả táo.' }], extras: [] },
-      { num: 123, kanji: '撃つ', reading: 'うつ', hanViet: 'KÍCH', meaning: 'Bắn (súng, cung)', examples: [{ jp: '的に向かって銃を撃つ。', vi: 'Bắn súng về phía mục tiêu.' }], extras: [] },
-      { num: 124, kanji: 'こぐ', reading: 'こぐ', hanViet: 'TÀO', meaning: 'Đạp (xe đạp), chèo (thuyền)', examples: [{ jp: '自転車を一生懸命こぐ。', vi: 'Cố sức đạp xe đạp.' }], extras: [] },
-      { num: 125, kanji: '敷く', reading: 'しく', hanViet: 'PHÔ', meaning: 'Trải (thảm, nệm)', examples: [{ jp: '畳の上に布団を敷く。', vi: 'Trải nệm lên chiếu tatami.' }], extras: [] },
-      { num: 126, kanji: 'つぐ', reading: 'つぐ', hanViet: 'CHÚ', meaning: 'Rót (nước, trà), xới (cơm)', examples: [{ jp: 'コップにお茶をつぐ。', vi: 'Rót trà vào cốc.' }], extras: [] },
-      { num: 127, kanji: '配る', reading: 'くばる', hanViet: 'PHỐI', meaning: 'Phát, phân phát', examples: [{ jp: 'クラス全員にプリントを配る。', vi: 'Phát tài liệu in cho cả lớp.' }], extras: [] },
-      { num: 128, kanji: '放る', reading: 'ほうる', hanViet: 'PHÓNG', meaning: 'Ném, quăng', examples: [{ jp: 'ごみを箱に放る。', vi: 'Ném rác vào thùng.' }], extras: [] },
-      { num: 131, kanji: 'かわいがる', reading: 'かわいがる', hanViet: 'KHẢ ÁI', meaning: 'Yêu thương, cưng chiều', examples: [{ jp: '祖母は孫をとてもかわいがる。', vi: 'Bà rất cưng chiều cháu.' }], extras: [] },
-      { num: 134, kanji: '突く', reading: 'つく', hanViet: 'ĐỘT', meaning: 'Đâm, chọc, huých, thổi (nhạc cụ)', examples: [{ jp: '肘で軽く脇腹を突く。', vi: 'Huých nhẹ vào hông bằng khuỷu tay.' }], extras: [] },
-      { num: 135, kanji: '突き当たる', reading: 'つきあたる', hanViet: 'ĐỘT ĐƯƠNG', meaning: 'Đụng phải, chạm vào, đi đến ngõ cụt', examples: [{ jp: 'この道をまっすぐ行くと突き当たります。', vi: 'Đi thẳng con đường này sẽ tới ngõ cụt.' }], extras: [] },
-      { num: 137, kanji: '近寄る', reading: 'ちかよる', hanViet: 'CẬN KÝ', meaning: 'Tiến lại gần, xích lại gần', examples: [{ jp: '野良犬にあまり近寄らないで。', vi: 'Đừng lại gần chó hoang quá.' }], extras: [] },
-      { num: 138, kanji: '横切る', reading: 'よこぎる', hanViet: 'HOÀNH THIẾT', meaning: 'Băng qua ngang, cắt ngang', examples: [{ jp: '横断歩道を横切って駅へ向かう。', vi: 'Băng qua vạch sang đường để tới ga.' }], extras: [] },
-      { num: 140, kanji: 'つまずく', reading: 'つまずく', hanViet: 'TRÃI', meaning: 'Vấp ngã, gặp trở ngại', examples: [{ jp: '段差につまずいて転びそうになった。', vi: 'Suýt ngã vì vấp phải bậc thềm.' }], extras: [] },
-      { num: 141, kanji: '引く', reading: 'ひく', hanViet: 'DẪN', meaning: 'Kéo, rút, lùi lại, hạ xuống', examples: [{ jp: 'ドアを手前にひいて開けてください。', vi: 'Hãy kéo cửa về phía mình để mở.' }], extras: [] },
-      { num: 155, kanji: '引き出す', reading: 'ひきだす', hanViet: 'DẪN XUẤT', meaning: 'Rút ra, kéo ra, khơi gợi', examples: [{ jp: '銀行で現金を引き出す。', vi: 'Rút tiền mặt ở ngân hàng.' }], extras: [] },
-      { num: 156, kanji: '儲かる', reading: 'もうかる', hanViet: 'TRỮ', meaning: 'Có lãi, sinh lời (tự động từ)', examples: [{ jp: 'この商売は意外にもうかるらしい。', vi: 'Nghe nói nghề này làm ăn có lãi phết.' }], extras: [] },
-      { num: 157, kanji: '儲ける', reading: 'もうける', hanViet: 'TRỮ', meaning: 'Kiếm lời, thu lợi (tha động từ)', examples: [{ jp: 'キャンペーンで大きく利益をもうける。', vi: 'Thu lợi nhuận lớn nhờ chiến dịch.' }], extras: [] },
-      { num: 158, kanji: '落ち込む', reading: 'おちこむ', hanViet: 'LẠC', meaning: 'Chán nản, suy sụp, rơi vào', examples: [{ jp: 'テストの結果が悪くて落ち込んでいる。', vi: 'Đang chán nản vì kết quả bài kiểm tra tệ.' }], extras: [] },
-      { num: 159, kanji: '売れる', reading: 'うれる', hanViet: 'MẠI', meaning: 'Bán chạy, được bán (tự động từ)', examples: [{ jp: 'このお弁当は毎日すぐ売れる。', vi: 'Hộp cơm này ngày nào cũng bán hết nhanh.' }], extras: [] },
-      { num: 160, kanji: '売り切れる', reading: 'うりきれる', hanViet: 'MẠI THIẾT', meaning: 'Bán hết, cháy hàng', examples: [{ jp: '限定の果物は夕方には売り切れる。', vi: 'Trái cây giới hạn chiều tối là cháy hàng.' }], extras: [] },
-      { num: 161, kanji: 'くっ付く', reading: 'くっつく', hanViet: 'PHỤ', meaning: 'Dính vào, bám vào, sát lại (tự động từ)', examples: [{ jp: 'テープが服にくっ付いてしまった。', vi: 'Băng keo lỡ dính chặt vào quần áo rồi.' }], extras: [] },
-      { num: 162, kanji: 'くっ付ける', reading: 'くっつける', hanViet: 'PHỤ', meaning: 'Dán vào, gắn vào, đặt sát (tha động từ)', examples: [{ jp: '値札を商品にくっ付ける。', vi: 'Dán tem giá vào sản phẩm.' }], extras: [] },
-      { num: 163, kanji: '固まる', reading: 'かたまる', hanViet: 'CỐ', meaning: 'Đông cứng lại, rắn lại, cố định (tự động từ)', examples: [{ jp: 'ゼリーが冷蔵庫で固まった。', vi: 'Thạch đã đông lại trong tủ lạnh.' }], extras: [] },
-      { num: 164, kanji: '固める', reading: 'かためる', hanViet: 'CỐ', meaning: 'Làm cứng lại, củng cố, chốt lại (tha động từ)', examples: [{ jp: '計画を固めてから動き出す。', vi: 'Chốt kế hoạch xong rồi mới bắt đầu.' }], extras: [] },
-      { num: 165, kanji: '縮まる', reading: 'ちぢまる', hanViet: 'SÚC', meaning: 'Co ngắn lại, thu hẹp lại (tự động từ)', examples: [{ jp: '渋滞が解消して所要時間が縮まった。', vi: 'Hết kẹt xe nên thời gian di chuyển rút ngắn.' }], extras: [] },
-      { num: 166, kanji: '縮む', reading: 'ちぢむ', hanViet: 'SÚC', meaning: 'Co lại, rút ngắn lại (tự động từ)', examples: [{ jp: '洗ったらセーターが縮んでしまった。', vi: 'Giặt xong chiếc áo len bị co lại mất rồi.' }], extras: [] },
-      { num: 167, kanji: '縮める', reading: 'ちぢめる', hanViet: 'SÚC', meaning: 'Làm co lại, rút ngắn (tha động từ)', examples: [{ jp: '会議の時間を30分に縮める。', vi: 'Rút ngắn thời gian họp xuống 30 phút.' }], extras: [] },
-      { num: 168, kanji: '沈む', reading: 'しずむ', hanViet: 'TRẦM', meaning: 'Chìm xuống, lặn xuống, buồn bã (tự động từ)', examples: [{ jp: '夕日が西の空に沈んでいく。', vi: 'Mặt trời lặn dần ở bầu trời phía tây.' }], extras: [] },
-      { num: 169, kanji: '沈める', reading: 'しずめる', hanViet: 'TRẦM', meaning: 'Làm chìm, dìm xuống (tha động từ)', examples: [{ jp: '野菜を冷たい水に沈めて冷やす。', vi: 'Nhúng rau vào nước lạnh để làm mát.' }], extras: [] }
+      // 1–50 (Unit 01)
+      { num: 1, kanji: '人生', reading: 'じんせい', hanViet: 'NHÂN SINH', meaning: 'Cuộc sống', examples: [{ jp: '幸せな人生を送る。', vi: 'Sống một cuộc sống hạnh phúc.' }], extras: [{ tag: '連', text: '〜を送る：Sống' }] },
+      { num: 2, kanji: '人間', reading: 'にんげん', hanViet: 'NHÂN GIAN', meaning: 'Nhân loại, con người, tình người', examples: [{ jp: '人間は皆、平等である。', vi: 'Nhân loại tất cả đều bình đẳng.' }], extras: [{ tag: '関', text: '人類：Nhân loại' }] },
+      { num: 3, kanji: '人', reading: 'ひと', hanViet: 'NHÂN', meaning: 'Con người', examples: [{ jp: '人は酸素がなければ生きられない。', vi: 'Con người sẽ không thể sống được nếu thiếu oxy.' }], extras: [] },
+      { num: 4, kanji: '祖先', reading: 'そせん', hanViet: 'TỔ TIÊN', meaning: 'Tổ tiên', examples: [{ jp: '人類の祖先は、アフリカで発生したと考えられている。', vi: 'Tổ tiên loài người ở châu Phi.' }], extras: [] },
+      { num: 5, kanji: '親戚', reading: 'しんせき', hanViet: 'THÂN THÍCH', meaning: 'Họ hàng', examples: [{ jp: 'うちの親戚はみな近くに住んでいる。', vi: 'Họ hàng nhà tôi sống gần đây.' }], extras: [] },
+      { num: 6, kanji: '夫婦', reading: 'ふうふ', hanViet: 'PHU PHỤ', meaning: 'Vợ chồng', examples: [{ jp: '小林さん夫婦はいつも仲がいい。', vi: 'Vợ chồng Kobayashi luôn hòa thuận.' }], extras: [] },
+      { num: 7, kanji: '長男', reading: 'ちょうなん', hanViet: 'TRƯỞNG NAM', meaning: 'Trưởng nam', examples: [{ jp: '日本では、長男は大事にされる傾向があった。', vi: 'Ở Nhật từng có xu hướng coi trọng trưởng nam.' }], extras: [] },
+      { num: 8, kanji: '主人', reading: 'しゅじん', hanViet: 'CHỦ NHÂN', meaning: 'Ông chủ, chủ nhân, chồng', examples: [{ jp: '犬は主人に忠実だと言われる。', vi: 'Chó rất trung thành với chủ.' }], extras: [] },
+      { num: 9, kanji: '双子', reading: 'ふたご', hanViet: 'SONG TỬ', meaning: 'Sinh đôi', examples: [{ jp: '私には双子の弟がいます。', vi: 'Tôi có em trai sinh đôi.' }], extras: [] },
+      { num: 10, kanji: '迷子', reading: 'まいご', hanViet: 'MÊ TỬ', meaning: 'Trẻ lạc', examples: [{ jp: '東京駅は広くて迷子になりそうだ。', vi: 'Ga Tokyo rộng nên dễ bị lạc.' }], extras: [] },
+      { num: 11, kanji: '他人', reading: 'たにん', hanViet: 'THA NHÂN', meaning: 'Người khác', examples: [{ jp: '他人にはわからない家族の事情がある。', vi: 'Người khác không hiểu chuyện gia đình.' }], extras: [] },
+      { num: 12, kanji: '敵', reading: 'てき', hanViet: 'ĐỊCH', meaning: 'Kẻ thù', examples: [{ jp: '敵のチームに大勝した。', vi: 'Thắng đậm đội đối thủ.' }], extras: [] },
+      { num: 13, kanji: '味方', reading: 'みかた', hanViet: 'VỊ PHƯƠNG', meaning: 'Bạn bè, đồng minh, người ủng hộ', examples: [{ jp: '「何があっても、私はあなたの味方です」', vi: 'Dù thế nào tớ vẫn là bạn cậu.' }], extras: [] },
+      { num: 14, kanji: '筆者', reading: 'ひっしゃ', hanViet: 'BÚT GIẢ', meaning: 'Tác giả', examples: [{ jp: 'この筆者の考え方に私は賛成だ。', vi: 'Tôi tán thành cách nghĩ của tác giả.' }], extras: [] },
+      { num: 15, kanji: '寿命', reading: 'じゅみょう', hanViet: 'THỌ MỆNH', meaning: 'Tuổi thọ', examples: [{ jp: '人間の寿命は100年前に比べるとずいぶん伸びた。', vi: 'Tuổi thọ con người tăng nhiều so với 100 năm trước.' }], extras: [] },
+      { num: 16, kanji: '将来', reading: 'しょうらい', hanViet: 'TƯƠNG LAI', meaning: 'Tương lai', examples: [{ jp: '将来の希望は海外で働くことだ。', vi: 'Mong muốn tương lai là làm việc ở nước ngoài.' }], extras: [] },
+      { num: 17, kanji: '才能', reading: 'さいのう', hanViet: 'TÀI NĂNG', meaning: 'Tài năng, năng khiếu', examples: [{ jp: '彼女には、音楽の才能がある。', vi: 'Cô ấy có năng khiếu âm nhạc.' }], extras: [] },
+      { num: 18, kanji: '能力', reading: 'のうりょく', hanViet: 'KHẢ NĂNG', meaning: 'Khả năng, năng lực', examples: [{ jp: 'この問題を解決する能力はない。', vi: 'Không có khả năng giải quyết vấn đề này.' }], extras: [] },
+      { num: 19, kanji: '長所', reading: 'ちょうしょ', hanViet: 'TRƯỜNG SỞ', meaning: 'Ưu điểm, sở trường', examples: [{ jp: 'この車の長所は燃費がいいことだ。', vi: 'Ưu điểm của xe là tiết kiệm nhiên liệu.' }], extras: [] },
+      { num: 20, kanji: '個性', reading: 'こせい', hanViet: 'CÁ TÍNH', meaning: 'Tính cách, cá tính', examples: [{ jp: '子どもたちの個性を伸ばす。', vi: 'Phát huy cá tính của trẻ.' }], extras: [] },
+      { num: 21, kanji: '遺伝', reading: 'いでん', hanViet: 'DI TRUYỀN', meaning: 'Di truyền', examples: [{ jp: '私の左利きは親からの遺伝だ。', vi: 'Thuận tay trái là do di truyền.' }], extras: [] },
+      { num: 22, kanji: '動作', reading: 'どうさ', hanViet: 'ĐỘNG TÁC', meaning: 'Động tác', examples: [{ jp: '彼女の動作は優雅で美しい。', vi: 'Động tác của cô ấy đẹp và dịu dàng.' }], extras: [] },
+      { num: 23, kanji: 'まね', reading: 'まね', hanViet: 'CHÂN TỰ', meaning: 'Bắt chước', examples: [{ jp: '子どもは何でも親のまねをしたがる。', vi: 'Trẻ con thích bắt chước bố mẹ.' }], extras: [] },
+      { num: 24, kanji: '睡眠', reading: 'すいみん', hanViet: 'THỤY MIÊN', meaning: 'Giấc ngủ', examples: [{ jp: '睡眠時間は平均7時間だった。', vi: 'Thời gian ngủ trung bình là 7 tiếng.' }], extras: [] },
+      { num: 25, kanji: '食欲', reading: 'しょくよく', hanViet: 'THỰC DỤC', meaning: 'Thèm ăn', examples: [{ jp: '風邪をひいて食欲がない。', vi: 'Bị cảm nên không thèm ăn.' }], extras: [] },
+      { num: 26, kanji: '外食', reading: 'がいしょく', hanViet: 'NGOẠI THỰC', meaning: 'Ăn ngoài', examples: [{ jp: '一人暮らしになって、外食が増えた。', vi: 'Ở một mình nên ăn ngoài nhiều hơn.' }], extras: [] },
+      { num: 27, kanji: '家事', reading: 'かじ', hanViet: 'GIA SỰ', meaning: 'Việc nhà', examples: [{ jp: '家事や育児もする男性が増えた。', vi: 'Nam giới làm việc nhà tăng lên.' }], extras: [] },
+      { num: 28, kanji: '出産', reading: 'しゅっさん', hanViet: 'XUẤT SẢN', meaning: 'Sinh con', examples: [{ jp: '姉が女の子を出産した。', vi: 'Chị tôi sinh bé gái.' }], extras: [] },
+      { num: 29, kanji: '介護', reading: 'かいご', hanViet: 'GIỚI HỘ', meaning: 'Chăm sóc', examples: [{ jp: 'お年寄りの介護をする。', vi: 'Chăm sóc người già.' }], extras: [] },
+      { num: 30, kanji: '共働き', reading: 'ともばたらき', hanViet: 'CỘNG ĐỘNG', meaning: 'Cùng việc kiếm sống', examples: [{ jp: 'ずっと共働きです。', vi: 'Chúng tôi luôn cùng đi làm.' }], extras: [] },
+      { num: 31, kanji: '出勤', reading: 'しゅっきん', hanViet: 'XUẤT CẦN', meaning: 'Đi làm', examples: [{ jp: '毎朝8時に出勤している。', vi: 'Mỗi sáng đi làm lúc 8h.' }], extras: [] },
+      { num: 32, kanji: '出世', reading: 'しゅっせ', hanViet: 'XUẤT THẾ', meaning: 'Thăng tiến, thành đạt', examples: [{ jp: '同期の中で一番出世が早い。', vi: 'Thăng tiến nhanh nhất khóa.' }], extras: [] },
+      { num: 33, kanji: '地位', reading: 'ちい', hanViet: 'ĐỊA VỊ', meaning: 'Địa vị, chức vụ', examples: [{ jp: '地位が上がるとともにストレスも増える。', vi: 'Địa vị tăng thì áp lực cũng tăng.' }], extras: [] },
+      { num: 34, kanji: '受験', reading: 'じゅけん', hanViet: 'THỤ NGHIỆM', meaning: 'Dự thi', examples: [{ jp: '東京の大学を受験した。', vi: 'Dự thi Đại học Tokyo.' }], extras: [] },
+      { num: 35, kanji: '専攻', reading: 'せんこう', hanViet: 'CHUYÊN CÔNG', meaning: 'Chuyên môn', examples: [{ jp: '大学で経済学を専攻した。', vi: 'Học chuyên ngành Kinh tế.' }], extras: [] },
+      { num: 36, kanji: '支度', reading: 'したく', hanViet: 'CHI ĐẠC', meaning: 'Chuẩn bị', examples: [{ jp: '出かけるから支度しなさい。', vi: 'Chuẩn bị đi ra ngoài nào.' }], extras: [] },
+      { num: 37, kanji: '全身', reading: 'ぜんしん', hanViet: 'TOÀN THÂN', meaning: 'Toàn thân', examples: [{ jp: '全身を映す大きな鏡。', vi: 'Gương lớn soi toàn thân.' }], extras: [] },
+      { num: 38, kanji: 'しわ', reading: 'しわ', hanViet: 'TRÚ', meaning: 'Vết nhăn', examples: [{ jp: '洗濯物のしわをアイロンで伸ばす。', vi: 'Ủi phẳng vết nhăn quần áo.' }], extras: [] },
+      { num: 39, kanji: '服装', reading: 'ふくそう', hanViet: 'PHỤC TRANG', meaning: 'Quần áo, trang phục', examples: [{ jp: 'きちんとした服装で行きなさい。', vi: 'Ăn mặc chỉnh tề khi đi.' }], extras: [] },
+      { num: 40, kanji: '礼', reading: 'れい', hanViet: 'LỄ', meaning: 'Cảm ơn, chào hỏi, lễ nghi', examples: [{ jp: '親切にしてもらった礼を述べる。', vi: 'Cảm ơn vì đã được giúp đỡ.' }], extras: [] },
+      { num: 41, kanji: '(お)世辞', reading: 'おせじ', hanViet: 'THẾ TỪ', meaning: 'Khen, nịnh', examples: [{ jp: 'お世辞を言った。', vi: 'Nói lời khen nịnh.' }], extras: [] },
+      { num: 42, kanji: '言い訳', reading: 'いいわけ', hanViet: 'NGÔN DỊCH', meaning: 'Biện bạch, lý do', examples: [{ jp: 'いつも言い訳ばかり言う。', vi: 'Lúc nào cũng ngụy biện.' }], extras: [] },
+      { num: 43, kanji: '話題', reading: 'わだい', hanViet: 'THOẠI ĐỀ', meaning: 'Đề tài, chủ đề', examples: [{ jp: '話題が豊富な人だ。', vi: 'Người có nhiều chủ đề.' }], extras: [] },
+      { num: 44, kanji: '秘密', reading: 'ひみつ', hanViet: 'BÍ MẬT', meaning: 'Bí mật', examples: [{ jp: '秘密を守る。', vi: 'Giữ bí mật.' }], extras: [] },
+      { num: 45, kanji: '尊敬', reading: 'そんけい', hanViet: 'TÔN KÍNH', meaning: 'Kính trọng', examples: [{ jp: '世界中に尊敬されている。', vi: 'Được kính trọng khắp thế giới.' }], extras: [] },
+      { num: 46, kanji: '謙遜', reading: 'けんそん', hanViet: 'KHIÊM TỐN', meaning: 'Khiêm tốn', examples: [{ jp: 'ほめられたとき謙遜する。', vi: 'Khiêm tốn khi được khen.' }], extras: [] },
+      { num: 47, kanji: '期待', reading: 'きたい', hanViet: 'KỲ ĐÃI', meaning: 'Hy vọng, kỳ vọng', examples: [{ jp: '子どもの将来を期待する。', vi: 'Kỳ vọng tương lai của con.' }], extras: [] },
+      { num: 48, kanji: '苦労', reading: 'くろう', hanViet: 'KHỔ LAO', meaning: 'Vất vả, khó khăn', examples: [{ jp: '母は苦労して育ててくれた。', vi: 'Mẹ vất vả nuôi lớn.' }], extras: [] },
+      { num: 49, kanji: '意志/意思', reading: 'いし', hanViet: 'Ý CHÍ / Ý TƯ', meaning: 'Ý chí, ý định', examples: [{ jp: '彼女は意志が固い。', vi: 'Cô ấy có ý chí kiên cường.' }], extras: [] },
+      { num: 50, kanji: '感情', reading: 'かんじょう', hanViet: 'CẢM TÌNH', meaning: 'Tình cảm, cảm xúc', examples: [{ jp: '感情を込めて歌う。', vi: 'Hát bằng cả tấm lòng.' }], extras: [] },
+
+      // 51–160
+      { num: 51, kanji: '材料', reading: 'ざいりょう', hanViet: 'TÀI LIỆU', meaning: 'Nguyên liệu, vật liệu, tài liệu', examples: [{ jp: '夕食の材料を買いに行った。', vi: 'Đi mua nguyên liệu bữa tối.' }], extras: [{ tag: '関', text: '原料、素材' }] },
+      { num: 52, kanji: '石', reading: 'いし', hanViet: 'THẠCH', meaning: 'Đá, hòn đá', examples: [{ jp: '落ちている石を拾った。', vi: 'Nhặt hòn đá rơi.' }], extras: [] },
+      { num: 53, kanji: 'ひも', reading: 'ひも', hanViet: 'NỮU', meaning: 'Dây, sợi dây', examples: [{ jp: '靴のひもを結ぶ。', vi: 'Buộc dây giày.' }], extras: [] },
+      { num: 54, kanji: '券', reading: 'けん', hanViet: 'KHOÁN', meaning: 'Vé', examples: [{ jp: '整理券が必要だ。', vi: 'Cần vé có đánh số.' }], extras: [] },
+      { num: 55, kanji: '名簿', reading: 'めいぼ', hanViet: 'DANH BỘ', meaning: 'Danh bạ, danh sách', examples: [{ jp: 'クラスの名簿を作る。', vi: 'Lập danh sách lớp.' }], extras: [] },
+      { num: 56, kanji: '表', reading: 'ひょう', hanViet: 'BIỂU', meaning: 'Bảng', examples: [{ jp: '成績を表にする。', vi: 'Lập bảng thành tích.' }], extras: [] },
+      { num: 57, kanji: '針', reading: 'はり', hanViet: 'CHÂM', meaning: 'Kim', examples: [{ jp: '針に糸を通す。', vi: 'Luồn chỉ qua kim.' }], extras: [] },
+      { num: 58, kanji: '栓', reading: 'せん', hanViet: 'XUYÊN', meaning: 'Nắp, van', examples: [{ jp: 'ビールの栓を抜く。', vi: 'Mở nắp chai bia.' }], extras: [] },
+      { num: 59, kanji: '湯気', reading: 'ゆげ', hanViet: 'THANG KHÍ', meaning: 'Hơi nước', examples: [{ jp: 'うどんの湯気でメガネがくもった。', vi: 'Hơi nước mì làm mờ kính.' }], extras: [] },
+      { num: 60, kanji: '日当たり', reading: 'ひあたり', hanViet: 'NHẬT ĐƯƠNG', meaning: 'Ánh sáng mặt trời, hướng nắng', examples: [{ jp: '南向きで日当たりがいい。', vi: 'Hướng nam nên đón nắng tốt.' }], extras: [] },
+      { num: 61, kanji: '空', reading: 'から', hanViet: 'KHÔNG', meaning: 'Trống rỗng, rỗng không', examples: [{ jp: 'ワインびんを空にした。', vi: 'Uống cạn chai rượu vang.' }], extras: [{ tag: '合', text: '空っぽ：Trống rỗng' }] },
+      { num: 62, kanji: '斜め', reading: 'ななめ', hanViet: 'TÀ', meaning: 'Nghiêng, chéo', examples: [{ jp: 'カレンダーが斜めになっている。', vi: 'Lịch treo bị nghiêng.' }], extras: [] },
+      { num: 63, kanji: '履歴', reading: 'りれき', hanViet: 'LÝ LỊCH', meaning: 'Lý lịch', examples: [{ jp: '履歴書を書いた。', vi: 'Viết bản lý lịch.' }], extras: [] },
+      { num: 64, kanji: '娯楽', reading: 'ごらく', hanViet: 'NGU LẠC', meaning: 'Giải trí', examples: [{ jp: '釣りを楽しんでいる。', vi: 'Giải trí bằng câu cá.' }], extras: [] },
+      { num: 65, kanji: '司会', reading: 'しかい', hanViet: 'TI HỘI', meaning: 'MC, dẫn chương trình', examples: [{ jp: '結婚式の司会を頼んだ。', vi: 'Nhờ làm MC đám cưới.' }], extras: [] },
+      { num: 66, kanji: '歓迎', reading: 'かんげい', hanViet: 'HOAN NGHÊNH', meaning: 'Hoan nghênh, chào đón', examples: [{ jp: '大歓迎を受けた。', vi: 'Được chào đón nồng nhiệt.' }], extras: [] },
+      { num: 67, kanji: '窓口', reading: 'まどぐち', hanViet: 'SONG KHẨU', meaning: 'Quầy giao dịch', examples: [{ jp: '窓口に大勢の人が並んでいた。', vi: 'Nhiều người xếp hàng ở quầy.' }], extras: [] },
+      { num: 68, kanji: '手続き', reading: 'てつづき', hanViet: 'THỦ TỤC', meaning: 'Thủ tục', examples: [{ jp: '入学の手続きをする。', vi: 'Làm thủ tục nhập học.' }], extras: [] },
+      { num: 69, kanji: '徒歩', reading: 'とほ', hanViet: 'ĐỒ BỘ', meaning: 'Đi bộ', examples: [{ jp: '駅から徒歩10分です。', vi: 'Đi bộ 10 phút từ ga.' }], extras: [] },
+      { num: 70, kanji: '駐車', reading: 'ちゅうしゃ', hanViet: 'TRÚ XA', meaning: 'Đỗ xe', examples: [{ jp: '駐車するところがない。', vi: 'Không có chỗ đỗ xe.' }], extras: [] },
+      { num: 71, kanji: '違反', reading: 'いはん', hanViet: 'VI PHẢN', meaning: 'Vi phạm', examples: [{ jp: '規則に違反する。', vi: 'Vi phạm quy tắc.' }], extras: [] },
+      { num: 72, kanji: '平日', reading: 'へいじつ', hanViet: 'BÌNH NHẬT', meaning: 'Ngày thường', examples: [{ jp: '平日は9時まで営業している。', vi: 'Ngày thường mở cửa tới 9h.' }], extras: [] },
+      { num: 73, kanji: '日付', reading: 'ひづけ', hanViet: 'NHẬT PHÓ', meaning: 'Ngày tháng', examples: [{ jp: '日付を書く。', vi: 'Viết ngày tháng.' }], extras: [] },
+      { num: 74, kanji: '日中', reading: 'にっちゅう', hanViet: 'NHẬT TRUNG', meaning: 'Ban ngày', examples: [{ jp: '日中は穏やかな天気が続いている。', vi: 'Ban ngày trời êm dịu.' }], extras: [] },
+      { num: 75, kanji: '日程', reading: 'にってい', hanViet: 'NHẬT TRÌNH', meaning: 'Lịch trình', examples: [{ jp: '旅行の日程を変えた。', vi: 'Đổi lịch trình du lịch.' }], extras: [] },
+      { num: 76, kanji: '日帰り', reading: 'ひがえり', hanViet: 'NHẬT QUỴ', meaning: 'Đi về trong ngày', examples: [{ jp: '日帰り旅行をしよう。', vi: 'Đi du lịch trong ngày.' }], extras: [] },
+      { num: 77, kanji: '順序', reading: 'じゅんじょ', hanViet: 'THUẬN TỰ', meaning: 'Thứ tự', examples: [{ jp: '順序よく並んでいく。', vi: 'Xếp hàng theo thứ tự.' }], extras: [] },
+      { num: 78, kanji: '時期', reading: 'じき', hanViet: 'THÌ KỲ', meaning: 'Thời kỳ, thời điểm', examples: [{ jp: '実行に移すにはまだ時期が早い。', vi: 'Còn quá sớm để thực hiện.' }], extras: [] },
+      { num: 79, kanji: '現在', reading: 'げんざい', hanViet: 'HIỆN TẠI', meaning: 'Hiện tại', examples: [{ jp: '現在は大きなショッピングセンターになっている。', vi: 'Hiện tại là trung tâm thương mại.' }], extras: [] },
+      { num: 80, kanji: '臨時', reading: 'りんじ', hanViet: 'LÂM THÌ', meaning: 'Tạm thời', examples: [{ jp: '列車は臨時にこの駅に停車した。', vi: 'Tàu dừng tạm ở ga này.' }], extras: [] },
+      { num: 81, kanji: '費用', reading: 'ひよう', hanViet: 'PHÍ DỤNG', meaning: 'Chi phí', examples: [{ jp: '旅行の費用をためる。', vi: 'Tiết kiệm chi phí du lịch.' }], extras: [] },
+      { num: 82, kanji: '定価', reading: 'ていか', hanViet: 'ĐỊNH GIÁ', meaning: 'Giá niêm yết', examples: [{ jp: '定価で販売している。', vi: 'Bán theo giá niêm yết.' }], extras: [] },
+      { num: 83, kanji: '割引', reading: 'わりびき', hanViet: 'CÁT DẪN', meaning: 'Giảm giá', examples: [{ jp: '少し割引してください。', vi: 'Giảm giá cho một chút.' }], extras: [] },
+      { num: 84, kanji: 'おまけ', reading: 'おまけ', hanViet: 'PHỤ', meaning: 'Giảm giá, khuyến mại', examples: [{ jp: 'おまけしてもらって500円で買った。', vi: 'Được bớt giá mua 500 yên.' }], extras: [] },
+      { num: 85, kanji: '無料', reading: 'むりょう', hanViet: 'VÔ LIÊU', meaning: 'Miễn phí', examples: [{ jp: '無料で試供品をさしあげております。', vi: 'Tặng dùng thử miễn phí.' }], extras: [] },
+      { num: 86, kanji: '現金', reading: 'げんきん', hanViet: 'HIỆN KIM', meaning: 'Tiền mặt', examples: [{ jp: '現金で支払ったそうだ。', vi: 'Nghe nói trả tiền mặt.' }], extras: [] },
+      { num: 87, kanji: '合計', reading: 'ごうけい', hanViet: 'HỢP KẾ', meaning: 'Tổng cộng', examples: [{ jp: '合計1万円だった。', vi: 'Tổng cộng 1 man yên.' }], extras: [] },
+      { num: 88, kanji: '収入', reading: 'しゅうにゅう', hanViet: 'THU NHẬP', meaning: 'Thu nhập', examples: [{ jp: '収入を得ている。', vi: 'Có thu nhập.' }], extras: [] },
+      { num: 89, kanji: '支出', reading: 'ししゅつ', hanViet: 'CHI XUẤT', meaning: 'Chi tiêu, chi phí', examples: [{ jp: '支出が収入を上回った。', vi: 'Chi vượt thu.' }], extras: [] },
+      { num: 90, kanji: '予算', reading: 'よさん', hanViet: 'DỰ TOÁN', meaning: 'Dự toán, ngân sách', examples: [{ jp: '来年度の予算を立てる。', vi: 'Lập ngân sách năm sau.' }], extras: [] },
+      { num: 91, kanji: '利益', reading: 'りえき', hanViet: 'LỢI ÍCH', meaning: 'Lợi ích, lợi nhuận', examples: [{ jp: '企業が利益を追求する。', vi: 'Doanh nghiệp theo đuổi lợi nhuận.' }], extras: [] },
+      { num: 92, kanji: '赤字', reading: 'あかじ', hanViet: 'XÍCH TỰ', meaning: 'Thâm hụt, lỗ', examples: [{ jp: '家計は赤字になった。', vi: 'Chi tiêu gia đình bị lỗ.' }], extras: [] },
+      { num: 93, kanji: '経費', reading: 'けいひ', hanViet: 'KINH PHÍ', meaning: 'Kinh phí', examples: [{ jp: '宣伝に経費をかけた。', vi: 'Chi kinh phí quảng cáo.' }], extras: [] },
+      { num: 94, kanji: '勘定', reading: 'かんじょう', hanViet: 'KHÁM ĐỊNH', meaning: 'Tính toán, thanh toán', examples: [{ jp: 'お勘定、お願いします。', vi: 'Cho tôi tính tiền.' }], extras: [] },
+      { num: 95, kanji: '弁償', reading: 'べんしょう', hanViet: 'BIỆN THƯỜNG', meaning: 'Bồi thường', examples: [{ jp: '修理代を弁償した。', vi: 'Bồi thường tiền sửa.' }], extras: [] },
+      { num: 96, kanji: '請求', reading: 'せいきゅう', hanViet: 'THỈNH CẦU', meaning: 'Yêu cầu, thỉnh cầu', examples: [{ jp: '大学に資料を請求する。', vi: 'Yêu cầu tài liệu đại học.' }], extras: [] },
+      { num: 97, kanji: '景気', reading: 'けいき', hanViet: 'CẢNH KHÍ', meaning: 'Tình trạng, tình hình kinh tế', examples: [{ jp: '景気が悪くなると倒産が増える。', vi: 'Kinh tế xấu thì phá sản tăng.' }], extras: [] },
+      { num: 98, kanji: '募金', reading: 'ぼきん', hanViet: 'MỘ KIM', meaning: 'Quyên góp', examples: [{ jp: '被災者のために募金した。', vi: 'Quyên góp cho người bị nạn.' }], extras: [] },
+      { num: 99, kanji: '募集', reading: 'ぼしゅう', hanViet: 'MỘ TẬP', meaning: 'Tuyển dụng, tập hợp', examples: [{ jp: '新しい企画のアイデアを募集した。', vi: 'Tuyển ý tưởng kế hoạch mới.' }], extras: [] },
+      { num: 100, kanji: '価値', reading: 'かち', hanViet: 'GIÁ TRỊ', meaning: 'Giá trị', examples: [{ jp: '情報は新しいほど価値が高い。', vi: 'Thông tin càng mới càng có giá trị.' }], extras: [] },
+      { num: 101, kanji: '好む', reading: 'このむ', hanViet: 'HẢO', meaning: 'Thích', examples: [{ jp: 'あっさりした味を好む。', vi: 'Thích vị thanh đạm.' }], extras: [] },
+      { num: 102, kanji: '嫌う', reading: 'きらう', hanViet: 'HIÊM', meaning: 'Ghét', examples: [{ jp: '彼女は彼を嫌っているようだ。', vi: 'Cô ấy có vẻ ghét anh ta.' }], extras: [] },
+      { num: 103, kanji: '願う', reading: 'ねがう', hanViet: 'NGUYỆN', meaning: 'Cầu mong', examples: [{ jp: '世界平和を願う。', vi: 'Cầu mong hòa bình thế giới.' }], extras: [] },
+      { num: 104, kanji: '甘える', reading: 'あまえる', hanViet: 'CAM', meaning: 'Làm nũng', examples: [{ jp: '子どもが母親にあまえる。', vi: 'Trẻ làm nũng mẹ.' }], extras: [] },
+      { num: 105, kanji: 'かわいがる', reading: 'かわいがる', hanViet: 'ÁI', meaning: 'Yêu thương, yêu mến', examples: [{ jp: '息子は妹をとてもかわいがっている。', vi: 'Anh trai rất yêu thương em gái.' }], extras: [] },
+      { num: 106, kanji: '気付く', reading: 'きづく', hanViet: 'KHÍ PHÓ', meaning: 'Nhận ra, phát hiện ra', examples: [{ jp: '犯人は刑事に気付いて逃げた。', vi: 'Phạm nhân nhận ra cảnh sát.' }], extras: [] },
+      { num: 107, kanji: '疑う', reading: 'うたがう', hanViet: 'NGHI', meaning: 'Nghi ngờ', examples: [{ jp: '彼の成功を疑ったことはない。', vi: 'Chưa từng nghi ngờ thành công của anh ấy.' }], extras: [] },
+      { num: 108, kanji: '苦しむ', reading: 'くるしむ', hanViet: 'KHỔ', meaning: 'Khổ, vất vả', examples: [{ jp: '長年腰痛に苦しんできた。', vi: 'Khổ sở vì đau lưng nhiều năm.' }], extras: [] },
+      { num: 109, kanji: '悲しむ', reading: 'かなしむ', hanViet: 'BI', meaning: 'Đau khổ, buồn bã', examples: [{ jp: 'ペットの死を悲しんで泣いていた。', vi: 'Buồn khóc vì thú cưng mất.' }], extras: [] },
+      { num: 110, kanji: 'がっかりする', reading: 'がっかりする', hanViet: 'THẤT VỌNG', meaning: 'Thất vọng', examples: [{ jp: '試験に落ちて、がっかりした。', vi: 'Trượt kỳ thi nên thất vọng.' }], extras: [] },
+      { num: 111, kanji: '励ます', reading: 'はげます', hanViet: 'LỆ', meaning: 'Cổ vũ, khích lệ, động viên', examples: [{ jp: '受験に失敗した友人を励ました。', vi: 'Động viên bạn trượt kỳ thi.' }], extras: [] },
+      { num: 112, kanji: 'うなずく', reading: 'うなずく', hanViet: 'GẬT ĐẦU', meaning: 'Gật đầu', examples: [{ jp: '祖父は何も言わずにうなずいた。', vi: 'Ông không nói gì chỉ gật đầu.' }], extras: [] },
+      { num: 113, kanji: '張り切る', reading: 'はりきる', hanViet: 'TRƯƠNG THIẾT', meaning: 'Hăng hái', examples: [{ jp: 'クラス全員張り切っている。', vi: 'Cả lớp đều rất hăng hái.' }], extras: [] },
+      { num: 114, kanji: '威張る', reading: 'いばる', hanViet: 'UY TRƯƠNG', meaning: 'Kiêu căng', examples: [{ jp: 'すぐにいばる人は嫌われる。', vi: 'Người hay kiêu căng bị ghét.' }], extras: [] },
+      { num: 115, kanji: '怒鳴る', reading: 'どなる', hanViet: 'NỘ MINH', meaning: 'Gào, hét, quát', examples: [{ jp: '「出て行け」とどなられた。', vi: 'Bị quát cút ra ngoài.' }], extras: [] },
+      { num: 116, kanji: '暴れる', reading: 'あばれる', hanViet: 'BẠO', meaning: 'Nổi giận, quậy phá', examples: [{ jp: '酒に酔って暴れる。', vi: 'Say rượu rồi đập phá.' }], extras: [] },
+      { num: 117, kanji: 'しゃがむ', reading: 'しゃがむ', hanViet: 'NGỒI XỔM', meaning: 'Ngồi xổm', examples: [{ jp: '子供が道にしゃがんでいる。', vi: 'Trẻ ngồi xổm trên đường.' }], extras: [] },
+      { num: 118, kanji: 'どく', reading: 'どく', hanViet: 'TRÁNH', meaning: 'Tránh, né', examples: [{ jp: '「ちょっとそこをどいてください」', vi: 'Hãy tránh chỗ đó ra một chút.' }], extras: [] },
+      { num: 119, kanji: 'どける', reading: 'どける', hanViet: 'ĐẨY RA', meaning: 'Đẩy ra, lấy ra', examples: [{ jp: '自転車を歩道からどけてください。', vi: 'Hãy dắt xe đạp ra khỏi vỉa hè.' }], extras: [] },
+      { num: 120, kanji: '被る', reading: 'かぶる', hanViet: 'ĐỘI', meaning: 'Đội, mang, che', examples: [{ jp: '帽子をかぶる。', vi: 'Đội mũ.' }], extras: [] },
+      { num: 121, kanji: '被せる', reading: 'かぶせる', hanViet: 'CHE ĐẬY', meaning: 'Che đậy, trùm lên', examples: [{ jp: '自転車にシートをかぶせておいた。', vi: 'Trùm bạt lên xe đạp.' }], extras: [] },
+      { num: 122, kanji: 'かじる', reading: 'かじる', hanViet: 'NHAI', meaning: 'Nhai, cắn, gặm', examples: [{ jp: 'りんごを丸ごとかじる。', vi: 'Cắn cả quả táo.' }], extras: [] },
+      { num: 123, kanji: '撃つ', reading: 'うつ', hanViet: 'KÍCH', meaning: 'Bắn', examples: [{ jp: '警官が犯人をピストルで撃った。', vi: 'Cảnh sát bắn tội phạm.' }], extras: [] },
+      { num: 124, kanji: '漕ぐ', reading: 'こぐ', hanViet: 'TÀO', meaning: 'Đạp (xe), chèo (thuyền)', examples: [{ jp: '自転車をこぐ。', vi: 'Đạp xe đạp.' }], extras: [] },
+      { num: 125, kanji: '敷く', reading: 'しく', hanViet: 'PHU', meaning: 'Trải', examples: [{ jp: '床にふとんを敷く。', vi: 'Trải nệm xuống sàn.' }], extras: [] },
+      { num: 126, kanji: '注ぐ', reading: 'つぐ', hanViet: 'RÓT', meaning: 'Rót', examples: [{ jp: '水をコップにつぐ。', vi: 'Rót nước vào cốc.' }], extras: [] },
+      { num: 127, kanji: '配る', reading: 'くばる', hanViet: 'PHỐI', meaning: 'Phân phát', examples: [{ jp: '先生がプリントを配った。', vi: 'Thầy giáo phát tài liệu.' }], extras: [] },
+      { num: 128, kanji: '放る', reading: 'ほうる', hanViet: 'PHÓNG', meaning: 'Ném, vứt bỏ', examples: [{ jp: 'ボールをほうる。', vi: 'Ném bóng.' }], extras: [] },
+      { num: 129, kanji: '掘る', reading: 'ほる', hanViet: 'QUẬT', meaning: 'Đào', examples: [{ jp: '地面に穴を掘る。', vi: 'Đào hố trên mặt đất.' }], extras: [] },
+      { num: 130, kanji: 'まく', reading: 'まく', hanViet: 'GIEO', meaning: 'Gieo, tưới', examples: [{ jp: '畑に野菜の種をまく。', vi: 'Gieo hạt giống rau.' }], extras: [] },
+      { num: 131, kanji: '計る/測る/量る', reading: 'はかる', hanViet: 'KẾ', meaning: 'Cân, đo', examples: [{ jp: '体温を計る。', vi: 'Đo nhiệt độ.' }], extras: [] },
+      { num: 132, kanji: '占う', reading: 'うらなう', hanViet: 'CHIÊM', meaning: 'Bói, chiêm nghiệm, dự đoán', examples: [{ jp: '来年の運勢を占ってもらった。', vi: 'Nhờ bói vận hạn năm sau.' }], extras: [] },
+      { num: 133, kanji: '引っ張る', reading: 'ひっぱる', hanViet: 'DẪN TRƯƠNG', meaning: 'Kéo', examples: [{ jp: 'このひもを引っ張ると電気がつく。', vi: 'Kéo dây thì đèn sáng.' }], extras: [] },
+      { num: 134, kanji: '突く', reading: 'つく', hanViet: 'ĐỘT', meaning: 'Chống, đâm, chọc', examples: [{ jp: '相手の胸を手で突いた。', vi: 'Đẩy vào ngực đối phương.' }], extras: [] },
+      { num: 135, kanji: '突き当たる', reading: 'つきあたる', hanViet: 'ĐỘT ĐƯƠNG', meaning: 'Đụng, va chạm vào', examples: [{ jp: '突き当たったら左に曲がってください。', vi: 'Đụng đường thì rẽ trái.' }], extras: [] },
+      { num: 136, kanji: '立ち止まる', reading: 'たちどまる', hanViet: 'LẬP CHỈ', meaning: 'Đứng lại, dừng lại', examples: [{ jp: '声をかけられて立ち止まった。', vi: 'Bị gọi nên dừng lại.' }], extras: [] },
+      { num: 137, kanji: '近寄る', reading: 'ちかよる', hanViet: 'CẬN KÍ', meaning: 'Tiếp cận, tới gần', examples: [{ jp: '窓に近寄って外を見た。', vi: 'Lại gần cửa sổ nhìn ra.' }], extras: [] },
+      { num: 138, kanji: '横切る', reading: 'よこぎる', hanViet: 'HOÀNH THIẾT', meaning: 'Đi ngang, vượt qua', examples: [{ jp: '道を横切って向こう側へ渡った。', vi: 'Băng qua đường.' }], extras: [] },
+      { num: 139, kanji: '転ぶ', reading: 'ころぶ', hanViet: 'CHUYỂN', meaning: 'Ngã, chuyển biến', examples: [{ jp: '雪道ですべって転んでしまった。', vi: 'Trượt tuyết té ngã.' }], extras: [] },
+      { num: 140, kanji: 'つまずく', reading: 'つまずく', hanViet: 'VẤP', meaning: 'Vấp phải', examples: [{ jp: '道で石につまずいてころんだ。', vi: 'Vấp đá té ngã.' }], extras: [] },
+      { num: 141, kanji: 'ひく', reading: 'ひく', hanViet: 'ĐÂM', meaning: 'Đâm vào', examples: [{ jp: '車にひかれて骨折した。', vi: 'Bị ô tô đâm gãy xương.' }], extras: [] },
+      { num: 142, kanji: 'おぼれる', reading: 'おぼれる', hanViet: 'NỊCH', meaning: 'Chết đuối, chìm đắm', examples: [{ jp: '川に落ちておぼれている子どもを助けた。', vi: 'Cứu trẻ đuối nước.' }], extras: [] },
+      { num: 143, kanji: '痛む', reading: 'いたむ', hanViet: 'THỐNG', meaning: 'Đau', examples: [{ jp: '歯が痛む。', vi: 'Đau răng.' }], extras: [] },
+      { num: 144, kanji: 'かかる', reading: 'かかる', hanViet: 'MẮC', meaning: 'Bị, mắc', examples: [{ jp: 'インフルエンザにかかって学校を休んだ。', vi: 'Bị cúm nên nghỉ học.' }], extras: [] },
+      { num: 145, kanji: '酔う', reading: 'よう', hanViet: 'TÚY', meaning: 'Say', examples: [{ jp: '酒に酔う。', vi: 'Say rượu.' }], extras: [] },
+      { num: 146, kanji: '吐く', reading: 'はく', hanViet: 'THỔ', meaning: 'Thở, nôn', examples: [{ jp: '息を吸って吐く。', vi: 'Hít vào thở ra.' }], extras: [] },
+      { num: 147, kanji: '診る', reading: 'みる', hanViet: 'CHẨN', meaning: 'Khám bệnh', examples: [{ jp: '医者に診てもらおう。', vi: 'Nhờ bác sĩ khám.' }], extras: [] },
+      { num: 148, kanji: '見舞う', reading: 'みまう', hanViet: 'KIẾN VÚ', meaning: 'Thăm hỏi', examples: [{ jp: '入院中の友達を見舞った。', vi: 'Thăm bạn nằm viện.' }], extras: [] },
+      { num: 149, kanji: '勤める', reading: 'つとめる', hanViet: 'CẦN', meaning: 'Làm việc', examples: [{ jp: '会社に勤める。', vi: 'Làm việc ở công ty.' }], extras: [] },
+      { num: 150, kanji: '稼ぐ', reading: 'かせぐ', hanViet: 'GIÁ', meaning: 'Kiếm (tiền)', examples: [{ jp: 'アルバイトで学費を稼いだ。', vi: 'Làm thêm kiếm tiền học phí.' }], extras: [] },
+      { num: 151, kanji: '支払う', reading: 'しはらう', hanViet: 'CHI PHÁT', meaning: 'Thanh toán', examples: [{ jp: '代金をカードで支払う。', vi: 'Thanh toán bằng thẻ.' }], extras: [] },
+      { num: 152, kanji: '受け取る', reading: 'うけとる', hanViet: 'THỤ THỦ', meaning: 'Nhận', examples: [{ jp: '荷物を受け取った。', vi: 'Đã nhận kiện hàng.' }], extras: [] },
+      { num: 153, kanji: '払い込む', reading: 'はらいこむ', hanViet: 'PHÁT', meaning: 'Nộp, đóng tiền', examples: [{ jp: '授業料を銀行に払い込んだ。', vi: 'Nộp học phí qua ngân hàng.' }], extras: [] },
+      { num: 154, kanji: '払い戻す', reading: 'はらいもどす', hanViet: 'PHÁT LỆ', meaning: 'Hoàn trả', examples: [{ jp: '口座に払い戻した。', vi: 'Hoàn tiền vào tài khoản.' }], extras: [] },
+      { num: 155, kanji: '引き出す', reading: 'ひきだす', hanViet: 'DẪN XUẤT', meaning: 'Rút ra, lấy ra', examples: [{ jp: '銀行から生活費を引き出した。', vi: 'Rút tiền sinh hoạt phí.' }], extras: [] },
+      { num: 156, kanji: 'もうかる', reading: 'もうかる', hanViet: 'SÔ', meaning: 'Sinh lời, có lời', examples: [{ jp: 'この商売はもうかる。', vi: 'Buôn bán này sinh lời.' }], extras: [] },
+      { num: 157, kanji: 'もうける', reading: 'もうける', hanViet: 'SÔ', meaning: 'Kiếm lời', examples: [{ jp: '株で100万円もうけた。', vi: 'Kiếm lời 100 man từ chứng khoán.' }], extras: [] },
+      { num: 158, kanji: '落ち込む', reading: 'おちこむ', hanViet: 'LẠC', meaning: 'Suy giảm, suy sụp', examples: [{ jp: '仕事でミスをして落ち込んだ。', vi: 'Suy sụp vì lỗi công việc.' }], extras: [] },
+      { num: 159, kanji: '売れる', reading: 'うれる', hanViet: 'MẠI', meaning: 'Bán chạy', examples: [{ jp: '新商品は飛ぶように売れた。', vi: 'Sản phẩm mới bán rất chạy.' }], extras: [] },
+      { num: 160, kanji: '売り切れる', reading: 'うりきれる', hanViet: 'MẠI THIẾT', meaning: 'Bán hết sạch', examples: [{ jp: 'チケットは1時間で売り切れた。', vi: 'Vé hết sạch trong 1 tiếng.' }], extras: [] },
+
+      // 161–220 (ảnh mới gửi)
+      { num: 161, kanji: 'くっつく', reading: 'くっつく', hanViet: 'PHÓ', meaning: 'Dính', examples: [{ jp: '磁石と磁石がくっついて離れない。', vi: 'Hai nam châm dính chặt không tách ra.' }], extras: [{ tag: '関', text: '付ける：Dính vào' }] },
+      { num: 162, kanji: 'くっつける', reading: 'くっつける', hanViet: 'PHÓ', meaning: 'Dán vào, ghép vào', examples: [{ jp: '机と机をくっつけて並べた。', vi: 'Ghép hai cái bàn lại.' }], extras: [] },
+      { num: 163, kanji: '固まる', reading: 'かたまる', hanViet: 'CỐ', meaning: 'Đông cứng, tụ họp, củng cố', examples: [{ jp: '液体にゼラチンを入れると固まってゼリーになる。', vi: 'Cho gelatin vào sẽ đông thành thạch.' }], extras: [] },
+      { num: 164, kanji: '固める', reading: 'かためる', hanViet: 'CỐ', meaning: 'Làm cứng, dồn lại, củng cố, tăng cường', examples: [{ jp: 'ジュースを固めてゼリーを作った。', vi: 'Làm đông nước hoa quả thành thạch.' }], extras: [] },
+      { num: 165, kanji: '縮む', reading: 'ちぢむ', hanViet: 'SÚC', meaning: 'Co lại, thu nhỏ lại', examples: [{ jp: '洗濯したらセーターが縮んでしまった。', vi: 'Giặt xong áo len bị co lại.' }], extras: [{ tag: '対', text: '伸びる' }] },
+      { num: 166, kanji: '縮まる', reading: 'ちぢまる', hanViet: 'SÚC', meaning: 'Bị thu gọn, nén lại', examples: [{ jp: 'マラソンの世界記録はだんだん縮まっている。', vi: 'Kỷ lục marathon dần được rút ngắn.' }], extras: [] },
+      { num: 167, kanji: '縮める', reading: 'ちぢめる', hanViet: 'SÚC', meaning: 'Rút ngắn', examples: [{ jp: 'ズボンが長すぎたので少し丈を縮めた。', vi: 'Quần dài quá nên cắt ngắn lại.' }], extras: [] },
+      { num: 168, kanji: '沈む', reading: 'しずむ', hanViet: 'TRẦM', meaning: 'Chìm', examples: [{ jp: '台風で船が海に沈んだ。', vi: 'Tàu bị chìm xuống biển vì bão.' }], extras: [] },
+      { num: 169, kanji: '沈める', reading: 'しずめる', hanViet: 'TRẦM', meaning: 'Làm chìm', examples: [{ jp: '台風が船を海に沈めてしまった。', vi: 'Bão làm đắm thuyền.' }], extras: [] },
+      { num: 170, kanji: 'さがる', reading: 'さがる', hanViet: 'HẠ', meaning: 'Hạ xuống, rủ xuống', examples: [{ jp: '電灯からひもが下がっている。', vi: 'Dây điện rủ xuống.' }], extras: [] },
+      { num: 171, kanji: 'さげる', reading: 'さげる', hanViet: 'HẠ / ĐỀ', meaning: 'Giảm bớt, cúi đầu, treo', examples: [{ jp: 'ブラインドを下げた。', vi: 'Hạ rèm xuống.' }], extras: [] },
+      { num: 172, kanji: '転がる', reading: 'ころがる', hanViet: 'CHUYỂN', meaning: 'Lăn, ngã, ngả lưng', examples: [{ jp: 'ボールが転がる。', vi: 'Quả bóng lăn.' }], extras: [] },
+      { num: 173, kanji: '転がす', reading: 'ころがす', hanViet: 'CHUYỂN', meaning: 'Làm đổ, lăn', examples: [{ jp: 'ボーリングの球を転がしてピンを倒す。', vi: 'Lăn bóng bowling làm đổ pin.' }], extras: [] },
+      { num: 174, kanji: '傾く', reading: 'かたむく', hanViet: 'KHUYNH', meaning: 'Nghiêng, đổ, ngả về', examples: [{ jp: '地震で塀が傾いてしまった。', vi: 'Tường nghiêng do động đất.' }], extras: [] },
+      { num: 175, kanji: '傾ける', reading: 'かたむける', hanViet: 'KHUYNH', meaning: 'Nghiêng, lắng nghe, dồn', examples: [{ jp: 'びんを傾けて中身を出した。', vi: 'Nghiêng chai đổ ra.' }], extras: [] },
+      { num: 176, kanji: '裏返す', reading: 'うらがえす', hanViet: 'LÍ PHẢN', meaning: 'Lật ngược', examples: [{ jp: '裏返して机の上に置いてください。', vi: 'Lật ngược đặt lên bàn.' }], extras: [] },
+      { num: 177, kanji: '散らかる', reading: 'ちらかる', hanViet: 'TÁN', meaning: 'Rơi vãi bừa bộn', examples: [{ jp: '兄の部屋はいつも散らかりっている。'.replace('かりっている', 'かっている'), vi: 'Phòng anh tôi lúc nào cũng bừa bộn.' }], extras: [] },
+      { num: 178, kanji: '散らかす', reading: 'ちらかす', hanViet: 'TÁN', meaning: 'Làm bừa bãi, lung tung', examples: [{ jp: '部屋に雑誌が散らかしてある。', vi: 'Tạp chí bày bừa trong phòng.' }], extras: [] },
+      { num: 179, kanji: '散らばる', reading: 'ちらばる', hanViet: 'TÁN', meaning: 'Rải rác mỗi nơi 1 ít', examples: [{ jp: '路上にゴミが散らばっている。', vi: 'Rác bay lung tung trên đường.' }], extras: [] },
+      { num: 180, kanji: '刻む', reading: 'きざむ', hanViet: 'KHẮC', meaning: 'Thái, khắc, ghi nhớ', examples: [{ jp: 'キャベツを刻んでいためる。', vi: 'Thái bắp cải rồi xào.' }], extras: [] },
+      { num: 181, kanji: '挟まる', reading: 'はさまる', hanViet: 'HIỆP', meaning: 'Kẹp, kẹt', examples: [{ jp: 'コートが電車のドアに挟まって抜けない。', vi: 'Áo khoác bị kẹt cửa tàu.' }], extras: [] },
+      { num: 182, kanji: '挟む', reading: 'はさむ', hanViet: 'HIỆP', meaning: 'Kẹp vào, chèn vào', examples: [{ jp: 'パンにハムと卵を挟む。', vi: 'Kẹp trứng và giăm bông vào bánh mì.' }], extras: [] },
+      { num: 183, kanji: 'つぶれる', reading: 'つぶれる', hanViet: 'PHÁ', meaning: 'Bị nghiền, phá sản, tốn thời gian', examples: [{ jp: '箱が落ちて、中のケーキがつぶれてしまった。', vi: 'Hộp rơi làm nát bánh.' }], extras: [] },
+      { num: 184, kanji: 'つぶす', reading: 'つぶす', hanViet: 'PHÁ', meaning: 'Nghiền nát, giết (thời gian)', examples: [{ jp: 'ゆでたじゃがいもをつぶしてサラダを作った。', vi: 'Nghiền khoai tây làm salad.' }], extras: [] },
+      { num: 185, kanji: 'へこむ', reading: 'へこむ', hanViet: 'OA', meaning: 'Bị lõm', examples: [{ jp: '本にぶつかって車がへこんだ。', vi: 'Xe bị lõm vì tông trúng.' }], extras: [] },
+      { num: 186, kanji: 'ほどける', reading: 'ほどける', hanViet: 'GIẢI', meaning: 'Tuột ra', examples: [{ jp: '靴のひもがほどけた。', vi: 'Dây giày bị tuột ra.' }], extras: [] },
+      { num: 187, kanji: 'ほどく', reading: 'ほどく', hanViet: 'GIẢI', meaning: 'Cởi ra, mở ra', examples: [{ jp: '荷物のひもをほどいて中のものを出す。', vi: 'Tháo dây buộc hành lý.' }], extras: [] },
+      { num: 188, kanji: '枯れる', reading: 'かれる', hanViet: 'KHÔ', meaning: 'Khô héo', examples: [{ jp: '害虫のせいで、木が枯れてしまった。', vi: 'Cây cối bị khô héo.' }], extras: [] },
+      { num: 189, kanji: '枯らす', reading: 'からす', hanViet: 'KHÔ', meaning: 'Làm héo', examples: [{ jp: '多くの木を枯らしてしまった。', vi: 'Làm nhiều cây khô héo.' }], extras: [] },
+      { num: 190, kanji: '傷む', reading: 'いたむ', hanViet: 'THƯƠNG', meaning: 'Bị thương, bị hỏng', examples: [{ jp: '生魚は痛みやすいから、早く食べた方がいい。', vi: 'Cá tươi dễ hư nên ăn sớm.' }], extras: [] },
+      { num: 191, kanji: '湿る', reading: 'しめる', hanViet: 'THẤP', meaning: 'Ẩm ướt', examples: [{ jp: '朝干した洗濯物がまだ湿っている。', vi: 'Đồ giặt vẫn còn ẩm.' }], extras: [] },
+      { num: 192, kanji: '凍る', reading: 'こおる', hanViet: 'ĐÔNG', meaning: 'Đóng băng', examples: [{ jp: '水が凍る。', vi: 'Nước bị đóng băng.' }], extras: [] },
+      { num: 193, kanji: '震える', reading: 'ふるえる', hanViet: 'CHẤN', meaning: 'Run', examples: [{ jp: '寒さで手足がぶるぶる震えた。', vi: 'Chân tay run lập cập vì lạnh.' }], extras: [] },
+      { num: 194, kanji: '輝く', reading: 'かがやく', hanViet: 'HUY', meaning: 'Tỏa sáng', examples: [{ jp: '空に太陽が輝いている。', vi: 'Mặt trời đang tỏa sáng.' }], extras: [] },
+      { num: 195, kanji: 'あふれる', reading: 'あふれる', hanViet: 'DẬT', meaning: 'Ngập, tràn đầy', examples: [{ jp: '大雨で川の水があふれた。', vi: 'Nước sông tràn đầy vì mưa lớn.' }], extras: [] },
+      { num: 196, kanji: '余る', reading: 'あまる', hanViet: 'DƯ', meaning: 'Dư, thừa', examples: [{ jp: '作り過ぎて料理が余ってしまった。', vi: 'Nấu nhiều nên thừa đồ ăn.' }], extras: [] },
+      { num: 197, kanji: '目立つ', reading: 'めだつ', hanViet: 'MỤC LẬP', meaning: 'Nổi bật', examples: [{ jp: '彼女は背が高いので目立つ。', vi: 'Cô ấy cao nên nổi bật.' }], extras: [] },
+      { num: 198, kanji: '見下ろす', reading: 'みおろす', hanViet: 'KIẾN HẠ', meaning: 'Nhìn xuống', examples: [{ jp: 'このビルの屋上から町が見下ろせる。', vi: 'Nhìn xuống thành phố từ sân thượng.' }], extras: [] },
+      { num: 199, kanji: '戦う/闘う', reading: 'たたかう', hanViet: 'CHIẾN ĐẤU', meaning: 'Chiến đấu, đấu tranh', examples: [{ jp: '国と国とが領土をめぐって戦う。', vi: 'Tranh chấp lãnh thổ.' }], extras: [] },
+      { num: 200, kanji: '敗れる', reading: 'やぶれる', hanViet: 'BẠI', meaning: 'Thua, thất bại', examples: [{ jp: '試合に敗れる。', vi: 'Thua trong cuộc thi.' }], extras: [] },
+      { num: 201, kanji: '逃げる', reading: 'にげる', hanViet: 'ĐÀO', meaning: 'Chạy, bỏ trốn', examples: [{ jp: '犯人は海外に逃げたらしい。', vi: 'Phạm nhân bỏ trốn ra nước ngoài.' }], extras: [] },
+      { num: 202, kanji: '逃がす', reading: 'にがす', hanViet: 'ĐÀO', meaning: 'Để thoát, làm mất, thả', examples: [{ jp: '魚を釣ったが、小さいので逃がしてやった。', vi: 'Thả cá vì còn nhỏ.' }], extras: [] },
+      { num: 203, kanji: '戻る', reading: 'もどる', hanViet: 'LỆ', meaning: 'Quay về, quay lại', examples: [{ jp: '忘れ物をしたのに気付いて、家に戻った。', vi: 'Quay về nhà lấy đồ quên.' }], extras: [] },
+      { num: 204, kanji: '戻す', reading: 'もどす', hanViet: 'LỆ', meaning: 'Trả lại, hoàn lại, khôi phục', examples: [{ jp: '物は元の場所に戻しなさい。', vi: 'Trả đồ về vị trí cũ.' }], extras: [] },
+      { num: 205, kanji: 'はまる', reading: 'はまる', hanViet: 'HÀM', meaning: 'Bị mắc, bị kẹt, được áp dụng', examples: [{ jp: '彼の薬指には指輪がはまっていた。', vi: 'Nhẫn bị kẹt ở ngón áp út.' }], extras: [] },
+      { num: 206, kanji: 'はめる', reading: 'はめる', hanViet: 'HÀM', meaning: 'Cài, đóng, kẹp chặt, làm mắc', examples: [{ jp: '寒いので、上着のボタンを全部はめた。', vi: 'Cài hết nút áo khoác.' }], extras: [] },
+      { num: 207, kanji: '扱う', reading: 'あつかう', hanViet: 'TRÁP', meaning: 'Đối xử, cư xử, sử dụng, làm', examples: [{ jp: '壊れやすいものですから、ていねい扱ってください。'.replace('ていねい扱', 'ていねいに扱'), vi: 'Hãy xử lý nhẹ nhàng vì dễ vỡ.' }], extras: [] },
+      { num: 208, kanji: '関わる', reading: 'かかわる', hanViet: 'QUAN', meaning: 'Liên quan', examples: [{ jp: '将来は子供の教育に関わる仕事がしたい。', vi: 'Muốn làm việc liên quan giáo dục.' }], extras: [] },
+      { num: 209, kanji: '目指す', reading: 'めざす', hanViet: 'MỤC CHỈ', meaning: 'Nhắm vào, hướng đến', examples: [{ jp: '選手たちはゴールを目指して走り出した。', vi: 'Hướng về đích chạy tới.' }], extras: [] },
+      { num: 210, kanji: '立つ', reading: 'たつ', hanViet: 'LẬP', meaning: 'Rời khỏi, khởi hành', examples: [{ jp: '8月末に海外赴任でヨーロッパへ立つ予定だ。', vi: 'Khởi hành đi châu Âu.' }], extras: [] },
+      { num: 211, kanji: '迎える', reading: 'むかえる', hanViet: 'NGHÊNH', meaning: 'Nghênh đón, đón tiếp', examples: [{ jp: 'あの店はいつも客を笑顔で迎える。', vi: 'Luôn đón khách bằng nụ cười.' }], extras: [] },
+      { num: 212, kanji: 'もてる', reading: 'もてる', hanViet: 'TRÌ', meaning: 'Có, mang (được yêu thích)', examples: [{ jp: '彼は女性にもてる。', vi: 'Anh ấy được phụ nữ yêu thích.' }], extras: [] },
+      { num: 213, kanji: 'たとえる', reading: 'たとえる', hanViet: 'TỶ', meaning: 'Ví như, giống như', examples: [{ jp: '人生はよく旅にたとえられる。', vi: 'Đời người ví như chuyến đi.' }], extras: [] },
+      { num: 214, kanji: '努める', reading: 'つとめる', hanViet: 'NỖ', meaning: 'Cố gắng, nỗ lực', examples: [{ jp: 'できるぎり問題の解決に努めたい。'.replace('できるぎり', 'できるかぎり'), vi: 'Cố gắng giải quyết vấn đề.' }], extras: [] },
+      { num: 215, kanji: '務まる', reading: 'つとまる', hanViet: 'VỤ', meaning: 'Đảm nhiệm, gánh vác', examples: [{ jp: 'こんな難しい役が私に務まるだろうか。', vi: 'Không biết có đảm nhiệm nổi không.' }], extras: [] },
+      { num: 216, kanji: '務める', reading: 'つとめる', hanViet: 'VỤ', meaning: 'Làm việc, đảm nhận', examples: [{ jp: '会議で議長を務めた。', vi: 'Đảm nhận vị trí chủ trì.' }], extras: [] },
+      { num: 217, kanji: '取り消す', reading: 'とりけす', hanViet: 'THỦ TIÊU', meaning: 'Hủy bỏ', examples: [{ jp: '飛行機の予約を取り消した。', vi: 'Hủy đặt vé máy bay.' }], extras: [] },
+      { num: 218, kanji: '終える', reading: 'おえる', hanViet: 'CHUNG', meaning: 'Kết thúc, hoàn thành', examples: [{ jp: '今日は6時までに仕事を終えて退社するつもりだ。', vi: 'Kết thúc công việc trước 6h.' }], extras: [] },
+      { num: 219, kanji: '呼びかける', reading: 'よびかける', hanViet: 'HÔ', meaning: 'Gọi, kêu gọi', examples: [{ jp: '意識不明の母に呼びかけた。', vi: 'Gọi tên mẹ.' }], extras: [] },
+      { num: 220, kanji: '呼び出す', reading: 'よびだす', hanViet: 'HÔ XUẤT', meaning: 'Gọi đến', examples: [{ jp: '事務室に呼び出された。', vi: 'Được gọi lên văn phòng.' }], extras: [] }
     ];
+
+    vocabData.forEach((item, index) => {
+      item.num = index + 1;
+    });
 
     function safeGetStorage(key, fallback) {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
       } catch (e) {
         return fallback;
       }
@@ -417,6 +519,7 @@
         }
       } catch (e) {}
 
+      document.getElementById('headerCount').textContent = vocabData.length;
       loadVoices();
       if ('speechSynthesis' in window) {
         window.speechSynthesis.onvoiceschanged = loadVoices;
@@ -481,13 +584,9 @@
 
       const playPromise = audio.play();
       if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          fallbackTts(cleanText);
-        });
+        playPromise.catch(() => fallbackTts(cleanText));
       }
-      audio.onerror = () => {
-        fallbackTts(cleanText);
-      };
+      audio.onerror = () => fallbackTts(cleanText);
     }
 
     function showToast(msg) {
@@ -553,9 +652,7 @@
             ${(item.examples || []).map(ex => `
               <div class="p-3.5 rounded-2xl bg-sage-50 dark:bg-slate-800/70 border border-sage-100 dark:border-slate-700/70 flex items-start justify-between gap-3">
                 <div>
-                  <p class="font-jp text-base sm:text-lg font-semibold leading-relaxed">
-                    ${ex.tag ? `<span class="text-xs font-extrabold px-2 py-0.5 rounded bg-sage-200 dark:bg-slate-700 mr-1.5">${ex.tag}</span>` : ''}${ex.jp}
-                  </p>
+                  <p class="font-jp text-base sm:text-lg font-semibold leading-relaxed">${ex.jp}</p>
                   <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${ex.vi}</p>
                 </div>
                 <button type="button" onclick="speakText('${escapeJs(ex.jp)}')" aria-label="Nghe ví dụ" class="shrink-0 w-9 h-9 rounded-xl bg-white dark:bg-slate-900 text-sage-700 dark:text-sage-300 shadow-sm flex items-center justify-center">
