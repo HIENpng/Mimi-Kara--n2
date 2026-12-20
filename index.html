@@ -61,12 +61,17 @@
             耳から覚える <span class="text-sage-600 dark:text-sage-300">N2</span>
           </h1>
           <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">
-            Unit 01–02 • Audio Chuẩn iPad • <span id="headerCount">0</span> từ
+            <span id="deckSubtitle">Unit 01–02</span> • Audio Chuẩn iPad • <span id="headerCount">0</span> mục
           </p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
+        <select id="deckSelect" onchange="switchDeck(this.value)" aria-label="Chọn bộ học" class="px-3 py-2 rounded-xl bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200 text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-sage-500">
+          <option value="mimi">Từ vựng Mimi N2</option>
+          <option value="dungmori">Kanji Dũng Mori N2</option>
+          <option value="all">Gộp cả hai</option>
+        </select>
         <button type="button" onclick="toggleSpeechSpeed()" class="px-3 py-2 rounded-xl bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200 text-xs font-extrabold">
           <i class="fa-solid fa-gauge-high mr-1"></i><span id="speedLabel">1.0x</span>
         </button>
@@ -109,8 +114,8 @@
     <section id="tab-list" class="tab-section space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-extrabold">Danh sách từ vựng (chữ to)</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Đầy đủ ví dụ, 連 (cụm từ), 合 (từ ghép), 関 (liên quan), 類/対.</p>
+          <h2 id="listHeading" class="text-2xl font-extrabold">Danh sách từ vựng (chữ to)</h2>
+          <p id="listDesc" class="text-sm text-slate-500 dark:text-slate-400">Đầy đủ ví dụ, 連 (cụm từ), 合 (từ ghép), 関 (liên quan), 類/対.</p>
         </div>
         <div class="relative sm:w-72">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
@@ -238,7 +243,6 @@
 
   <script>
     const vocabData = [
-      // 1–50 (Unit 01)
       { num: 1, kanji: '人生', reading: 'じんせい', hanViet: 'NHÂN SINH', meaning: 'Cuộc sống', examples: [{ jp: '幸せな人生を送る。', vi: 'Sống một cuộc sống hạnh phúc.' }], extras: [{ tag: '連', text: '〜を送る：Sống' }] },
       { num: 2, kanji: '人間', reading: 'にんげん', hanViet: 'NHÂN GIAN', meaning: 'Nhân loại, con người, tình người', examples: [{ jp: '人間は皆、平等である。', vi: 'Nhân loại tất cả đều bình đẳng.' }], extras: [{ tag: '関', text: '人類：Nhân loại' }] },
       { num: 3, kanji: '人', reading: 'ひと', hanViet: 'NHÂN', meaning: 'Con người', examples: [{ jp: '人は酸素がなければ生きられない。', vi: 'Con người sẽ không thể sống được nếu thiếu oxy.' }], extras: [] },
@@ -289,8 +293,6 @@
       { num: 48, kanji: '苦労', reading: 'くろう', hanViet: 'KHỔ LAO', meaning: 'Vất vả, khó khăn', examples: [{ jp: '母は苦労して育ててくれた。', vi: 'Mẹ vất vả nuôi lớn.' }], extras: [] },
       { num: 49, kanji: '意志/意思', reading: 'いし', hanViet: 'Ý CHÍ / Ý TƯ', meaning: 'Ý chí, ý định', examples: [{ jp: '彼女は意志が固い。', vi: 'Cô ấy có ý chí kiên cường.' }], extras: [] },
       { num: 50, kanji: '感情', reading: 'かんじょう', hanViet: 'CẢM TÌNH', meaning: 'Tình cảm, cảm xúc', examples: [{ jp: '感情を込めて歌う。', vi: 'Hát bằng cả tấm lòng.' }], extras: [] },
-
-      // 51–160
       { num: 51, kanji: '材料', reading: 'ざいりょう', hanViet: 'TÀI LIỆU', meaning: 'Nguyên liệu, vật liệu, tài liệu', examples: [{ jp: '夕食の材料を買いに行った。', vi: 'Đi mua nguyên liệu bữa tối.' }], extras: [{ tag: '関', text: '原料、素材' }] },
       { num: 52, kanji: '石', reading: 'いし', hanViet: 'THẠCH', meaning: 'Đá, hòn đá', examples: [{ jp: '落ちている石を拾った。', vi: 'Nhặt hòn đá rơi.' }], extras: [] },
       { num: 53, kanji: 'ひも', reading: 'ひも', hanViet: 'NỮU', meaning: 'Dây, sợi dây', examples: [{ jp: '靴のひもを結ぶ。', vi: 'Buộc dây giày.' }], extras: [] },
@@ -401,8 +403,6 @@
       { num: 158, kanji: '落ち込む', reading: 'おちこむ', hanViet: 'LẠC', meaning: 'Suy giảm, suy sụp', examples: [{ jp: '仕事でミスをして落ち込んだ。', vi: 'Suy sụp vì lỗi công việc.' }], extras: [] },
       { num: 159, kanji: '売れる', reading: 'うれる', hanViet: 'MẠI', meaning: 'Bán chạy', examples: [{ jp: '新商品は飛ぶように売れた。', vi: 'Sản phẩm mới bán rất chạy.' }], extras: [] },
       { num: 160, kanji: '売り切れる', reading: 'うりきれる', hanViet: 'MẠI THIẾT', meaning: 'Bán hết sạch', examples: [{ jp: 'チケットは1時間で売り切れた。', vi: 'Vé hết sạch trong 1 tiếng.' }], extras: [] },
-
-      // 161–220 (ảnh mới gửi)
       { num: 161, kanji: 'くっつく', reading: 'くっつく', hanViet: 'PHÓ', meaning: 'Dính', examples: [{ jp: '磁石と磁石がくっついて離れない。', vi: 'Hai nam châm dính chặt không tách ra.' }], extras: [{ tag: '関', text: '付ける：Dính vào' }] },
       { num: 162, kanji: 'くっつける', reading: 'くっつける', hanViet: 'PHÓ', meaning: 'Dán vào, ghép vào', examples: [{ jp: '机と机をくっつけて並べた。', vi: 'Ghép hai cái bàn lại.' }], extras: [] },
       { num: 163, kanji: '固まる', reading: 'かたまる', hanViet: 'CỐ', meaning: 'Đông cứng, tụ họp, củng cố', examples: [{ jp: '液体にゼラチンを入れると固まってゼリーになる。', vi: 'Cho gelatin vào sẽ đông thành thạch.' }], extras: [] },
@@ -449,14 +449,14 @@
       { num: 204, kanji: '戻す', reading: 'もどす', hanViet: 'LỆ', meaning: 'Trả lại, hoàn lại, khôi phục', examples: [{ jp: '物は元の場所に戻しなさい。', vi: 'Trả đồ về vị trí cũ.' }], extras: [] },
       { num: 205, kanji: 'はまる', reading: 'はまる', hanViet: 'HÀM', meaning: 'Bị mắc, bị kẹt, được áp dụng', examples: [{ jp: '彼の薬指には指輪がはまっていた。', vi: 'Nhẫn bị kẹt ở ngón áp út.' }], extras: [] },
       { num: 206, kanji: 'はめる', reading: 'はめる', hanViet: 'HÀM', meaning: 'Cài, đóng, kẹp chặt, làm mắc', examples: [{ jp: '寒いので、上着のボタンを全部はめた。', vi: 'Cài hết nút áo khoác.' }], extras: [] },
-      { num: 207, kanji: '扱う', reading: 'あつかう', hanViet: 'TRÁP', meaning: 'Đối xử, cư xử, sử dụng, làm', examples: [{ jp: '壊れやすいものですから、ていねい扱ってください。'.replace('ていねい扱', 'ていねいに扱'), vi: 'Hãy xử lý nhẹ nhàng vì dễ vỡ.' }], extras: [] },
+      { num: 207, kanji: '扱う', reading: 'あつかう', hanViet: 'TRÁP', meaning: 'Đối xử, cư xử, sử dụng, làm', examples: [{ jp: '壊れやすいものですから、ていねいに扱ってください。', vi: 'Hãy xử lý nhẹ nhàng vì dễ vỡ.' }], extras: [] },
       { num: 208, kanji: '関わる', reading: 'かかわる', hanViet: 'QUAN', meaning: 'Liên quan', examples: [{ jp: '将来は子供の教育に関わる仕事がしたい。', vi: 'Muốn làm việc liên quan giáo dục.' }], extras: [] },
       { num: 209, kanji: '目指す', reading: 'めざす', hanViet: 'MỤC CHỈ', meaning: 'Nhắm vào, hướng đến', examples: [{ jp: '選手たちはゴールを目指して走り出した。', vi: 'Hướng về đích chạy tới.' }], extras: [] },
       { num: 210, kanji: '立つ', reading: 'たつ', hanViet: 'LẬP', meaning: 'Rời khỏi, khởi hành', examples: [{ jp: '8月末に海外赴任でヨーロッパへ立つ予定だ。', vi: 'Khởi hành đi châu Âu.' }], extras: [] },
       { num: 211, kanji: '迎える', reading: 'むかえる', hanViet: 'NGHÊNH', meaning: 'Nghênh đón, đón tiếp', examples: [{ jp: 'あの店はいつも客を笑顔で迎える。', vi: 'Luôn đón khách bằng nụ cười.' }], extras: [] },
       { num: 212, kanji: 'もてる', reading: 'もてる', hanViet: 'TRÌ', meaning: 'Có, mang (được yêu thích)', examples: [{ jp: '彼は女性にもてる。', vi: 'Anh ấy được phụ nữ yêu thích.' }], extras: [] },
       { num: 213, kanji: 'たとえる', reading: 'たとえる', hanViet: 'TỶ', meaning: 'Ví như, giống như', examples: [{ jp: '人生はよく旅にたとえられる。', vi: 'Đời người ví như chuyến đi.' }], extras: [] },
-      { num: 214, kanji: '努める', reading: 'つとめる', hanViet: 'NỖ', meaning: 'Cố gắng, nỗ lực', examples: [{ jp: 'できるぎり問題の解決に努めたい。'.replace('できるぎり', 'できるかぎり'), vi: 'Cố gắng giải quyết vấn đề.' }], extras: [] },
+      { num: 214, kanji: '努める', reading: 'つとめる', hanViet: 'NỖ', meaning: 'Cố gắng, nỗ lực', examples: [{ jp: 'できるかぎり問題の解決に努めたい。', vi: 'Cố gắng giải quyết vấn đề.' }], extras: [] },
       { num: 215, kanji: '務まる', reading: 'つとまる', hanViet: 'VỤ', meaning: 'Đảm nhiệm, gánh vác', examples: [{ jp: 'こんな難しい役が私に務まるだろうか。', vi: 'Không biết có đảm nhiệm nổi không.' }], extras: [] },
       { num: 216, kanji: '務める', reading: 'つとめる', hanViet: 'VỤ', meaning: 'Làm việc, đảm nhận', examples: [{ jp: '会議で議長を務めた。', vi: 'Đảm nhận vị trí chủ trì.' }], extras: [] },
       { num: 217, kanji: '取り消す', reading: 'とりけす', hanViet: 'THỦ TIÊU', meaning: 'Hủy bỏ', examples: [{ jp: '飛行機の予約を取り消した。', vi: 'Hủy đặt vé máy bay.' }], extras: [] },
@@ -465,9 +465,38 @@
       { num: 220, kanji: '呼び出す', reading: 'よびだす', hanViet: 'HÔ XUẤT', meaning: 'Gọi đến', examples: [{ jp: '事務室に呼び出された。', vi: 'Được gọi lên văn phòng.' }], extras: [] }
     ];
 
-    vocabData.forEach((item, index) => {
-      item.num = index + 1;
-    });
+    const dungMoriKanjiData = [
+      { deck: 'dungmori', tag: 'Dũng Mori • Bài 1', kanji: '察', reading: 'さつ (さっ-する)', hanViet: 'SÁT', meaning: 'Đoán, suy đoán, thông cảm', examples: [{ jp: '事情を察して黙っていた。', vi: 'Đoán được tình hình nên đã im lặng.' }, { jp: '警察が事件を察知した。', vi: 'Cảnh sát đã phát hiện ra vụ việc.' }], extras: [{ tag: '音', text: 'サツ' }, { tag: '訓', text: '察する' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Bài 1', kanji: '誇', reading: 'こ (ほこ-る / ほこ-り)', hanViet: 'KHOA', meaning: 'Tự hào, hãnh diện', examples: [{ jp: '日本の技術力を誇る。', vi: 'Tự hào về năng lực kỹ thuật của Nhật Bản.' }, { jp: '優勝は私たちの誇りだ。', vi: 'Chức vô địch là niềm tự hào của chúng tôi.' }], extras: [{ tag: '訓', text: '誇る、誇り' }, { tag: '合', text: '自慢' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Bài 2', kanji: '犠', reading: 'ぎ', hanViet: 'HY', meaning: 'Hy sinh', examples: [{ jp: '多くの犠牲者が出た。', vi: 'Đã có nhiều nạn nhân hy sinh.' }, { jp: '家族のために自分を犠牲にする。', vi: 'Hy sinh bản thân vì gia đình.' }], extras: [{ tag: '合', text: '犠牲' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Bài 2', kanji: '促', reading: 'そく (うなが-す)', hanViet: 'XÚC', meaning: 'Thúc giục, đôn đốc', examples: [{ jp: '早期の解決を促す。', vi: 'Thúc giục giải quyết sớm.' }, { jp: '提出を促すメールを送った。', vi: 'Đã gửi email đôn đốc nộp bài.' }], extras: [{ tag: '訓', text: '促す' }, { tag: '合', text: '促進' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Bài 3', kanji: '妥', reading: 'だ', hanViet: 'THỎA', meaning: 'Thỏa hiệp, thỏa đáng', examples: [{ jp: '双方の意見が妥協した。', vi: 'Ý kiến hai bên đã thỏa hiệp.' }, { jp: '妥当な判断だと思う。', vi: 'Tôi nghĩ đó là phán đoán thỏa đáng.' }], extras: [{ tag: '合', text: '妥協、妥当' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Bài 3', kanji: '徴', reading: 'ちょう', hanViet: 'TRƯNG', meaning: 'Triệu chứng, dấu hiệu, đặc trưng', examples: [{ jp: '景気回復の徴候が見られる。', vi: 'Thấy dấu hiệu kinh tế phục hồi.' }, { jp: '特徴をわかりやすく説明する。', vi: 'Giải thích đặc trưng một cách dễ hiểu.' }], extras: [{ tag: '合', text: '特徴、徴候' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '井', reading: 'ショウ / い', hanViet: 'TỈNH', meaning: 'Cái giếng', examples: [{ jp: '井戸', vi: 'Cái giếng' }, { jp: '井戸水を飲んだ。', vi: 'Tôi đã uống nước giếng.' }, { jp: '天井に何かがくっついてる。', vi: 'Có cái gì đó dính trên trần nhà.' }], extras: [{ tag: '音', text: 'ショウ' }, { tag: '訓', text: 'い' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '丼', reading: 'どんぶり / どん', hanViet: 'TÍNH', meaning: 'Cơm bát tô (cơm thịt, cơm cá...)', examples: [{ jp: '丼のふちがかけている。', vi: 'Cạnh của cái tô bị mẻ.' }, { jp: '天丼やカツ丼を食べたい。', vi: 'Tôi muốn ăn cơm tempura hoặc cơm thịt cốt lết.' }], extras: [{ tag: '訓', text: 'どんぶり、どん' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '囲', reading: 'イ / かこ-む', hanViet: 'VI', meaning: 'Bao quanh, vây quanh, phạm vi', examples: [{ jp: '家族が料理を囲んでいる。', vi: 'Gia đình quây quần bên bữa ăn.' }, { jp: '自分の周りをおもちゃで囲う。', vi: 'Quây đồ chơi xung quanh mình.' }, { jp: 'テストの範囲が広い。', vi: 'Phạm vi bài kiểm tra rất rộng.' }, { jp: '強盗を包囲する。', vi: 'Bao vây tên cướp.' }, { jp: '周囲', vi: 'Chu vi' }], extras: [{ tag: '音', text: 'イ' }, { tag: '訓', text: 'かこむ' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '免', reading: 'メン / まぬか-れる', hanViet: 'MIỄN', meaning: 'Miễn, thoát khỏi, bằng lái', examples: [{ jp: '免許を取得した。', vi: 'Thi được bằng.' }, { jp: '免税店', vi: 'Cửa hàng miễn thuế' }, { jp: '免疫力を高める。', vi: 'Tăng cường khả năng miễn dịch.' }, { jp: '運転免許証には個人情報が記載されている。', vi: 'Trên bằng lái xe có ghi thông tin cá nhân.' }], extras: [{ tag: '音', text: 'メン' }, { tag: '訓', text: 'まぬかれる' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '晩', reading: 'バン', hanViet: 'VÃN', meaning: 'Buổi tối, tối', examples: [{ jp: '毎晩勉強する。', vi: 'Tôi học vào mỗi tối.' }, { jp: '晩ご飯を作る。', vi: 'Nấu cơm tối.' }], extras: [{ tag: '音', text: 'バン' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '逸', reading: 'イツ / そ-れる / そ-らす', hanViet: 'DẬT', meaning: 'Xuất sắc, lạc lối, chệch hướng', examples: [{ jp: 'こんな素晴らしい逸材はなかなかない。', vi: 'Một tài năng xuất sắc như thế này rất hiếm gặp.' }, { jp: '話が逸脱する。', vi: 'Câu chuyện bị sai lệch.' }, { jp: '話が逸れる。', vi: 'Đánh trống lảng câu chuyện.' }, { jp: '都合が悪いとき、話を逸らす。', vi: 'Khi gặp bất lợi, tôi sẽ lờ câu chuyện đi.' }], extras: [{ tag: '音', text: 'イツ' }, { tag: '訓', text: 'それる、そらす' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.12', kanji: '民', reading: 'ミン / たみ', hanViet: 'DÂN', meaning: 'Dân, nhân dân', examples: [{ jp: '日本は政治に民意が反映されやすい。', vi: 'Lòng dân dễ dàng được phản ánh qua chính trị ở Nhật.' }, { jp: '国民性', vi: 'Tính dân tộc' }, { jp: '移民を受け入れる。', vi: 'Tiếp nhận dân di cư.' }, { jp: '民の意見', vi: 'Ý kiến của dân' }, { jp: '民主主義', vi: 'Chủ nghĩa dân chủ' }, { jp: '民間企業で働く。', vi: 'Làm việc ở doanh nghiệp tư nhân.' }], extras: [{ tag: '音', text: 'ミン' }, { tag: '訓', text: 'たみ' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.12', kanji: '眠', reading: 'ミン / ねむ-る / ねむ-い', hanViet: 'MIÊN', meaning: 'Ngủ, buồn ngủ', examples: [{ jp: 'ぐっすり眠った。', vi: 'Tôi đã ngủ rất say.' }, { jp: '睡眠不足', vi: 'Thiếu ngủ' }, { jp: '仮眠をとる。', vi: 'Chợp mắt.' }, { jp: '授業の間に居眠りした。', vi: 'Tôi đã ngủ gật trong giờ học.' }], extras: [{ tag: '音', text: 'ミン' }, { tag: '訓', text: 'ねむる、ねむい' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.12', kanji: '罠', reading: 'わな', hanViet: 'MÂN', meaning: 'Cái bẫy', examples: [{ jp: '罠', vi: 'Cái bẫy' }], extras: [{ tag: '訓', text: 'わな' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.13', kanji: '祭', reading: 'サイ / まつ-る / まつ-り', hanViet: 'TẾ', meaning: 'Lễ hội, thờ cúng', examples: [{ jp: '祖先を祭る。', vi: 'Thờ cúng tổ tiên.' }, { jp: '祭日', vi: 'Ngày lễ' }, { jp: '文化祭が行われる。', vi: 'Lễ hội văn hóa được tổ chức.' }], extras: [{ tag: '音', text: 'サイ' }, { tag: '訓', text: 'まつる、まつり' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.13', kanji: '察', reading: 'サツ', hanViet: 'SÁT', meaning: 'Quan sát, điều tra, khám', examples: [{ jp: '警察署', vi: 'Sở Cảnh sát' }, { jp: '原因を考察する。', vi: 'Tìm hiểu cặn kẽ nguyên nhân.' }, { jp: '今日はいつもと違うお医者さんが診察してくれた。', vi: 'Bác sĩ khám cho tôi ngày hôm nay khác với bác sĩ mọi khi.' }, { jp: '人の気持ちを察する。', vi: 'Hiểu được cảm xúc của người khác.' }, { jp: '観察する', vi: 'Thị sát, quan sát' }], extras: [{ tag: '音', text: 'サツ' }] },
+      { deck: 'dungmori', tag: 'Dũng Mori • Tr.13', kanji: '際', reading: 'サイ / きわ', hanViet: 'TẾ', meaning: 'Ranh giới, dịp, lúc, quốc tế', examples: [{ jp: '際どい話', vi: 'Câu chuyện tế nhị' }, { jp: '窓際の席に座る。', vi: 'Ngồi ghế bên khung cửa sổ.' }, { jp: 'お困りの際はいつでもご連絡ください。', vi: 'Hãy liên lạc cho chúng tôi bất cứ khi nào bạn gặp khó khăn.' }, { jp: '彼と交際している。', vi: 'Tôi đang hẹn hò với anh ấy.' }, { jp: '国際結婚', vi: 'Kết hôn với người nước ngoài' }, { jp: '国際的に有名な人', vi: 'Người nổi tiếng tầm cỡ quốc tế' }], extras: [{ tag: '音', text: 'サイ' }, { tag: '訓', text: 'きわ' }] }
+    ];
+
+    const allStudyData = [
+      ...vocabData.map((item, idx) => ({ ...item, num: idx + 1, uid: `mimi-${idx + 1}`, deck: 'mimi', tag: `Mimi #${idx + 1}` })),
+      ...dungMoriKanjiData.map((item, idx) => ({ ...item, num: `DM${idx + 1}`, uid: `dm-${idx + 1}`, deck: 'dungmori' }))
+    ];
+
+    let currentDeck = 'mimi';
+    function getActiveData() {
+      if (currentDeck === 'dungmori') return allStudyData.filter(d => d.deck === 'dungmori');
+      if (currentDeck === 'all') return allStudyData;
+      return allStudyData.filter(d => d.deck === 'mimi');
+    }
 
     function safeGetStorage(key, fallback) {
       try {
@@ -479,25 +508,19 @@
     }
 
     function safeSetStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
     }
 
     function escapeJs(str) {
-      return String(str || '')
-        .replace(/\\/g, '\\\\')
-        .replace(/'/g, "\\'")
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
 
     let bookmarks = safeGetStorage('mimi_n2_book_bm', []);
     let speechRate = 1.0;
     let cachedVoices = [];
-    let currentAudio = null;
-    let audioCtx = null;
     let ttsKeepAliveTimer = null;
-    let fcList = [...vocabData];
+    let currentAudio = null;
+    let fcList = getActiveData();
     let fcIdx = 0;
 
     let qPool = [];
@@ -508,117 +531,16 @@
     function loadVoices() {
       try {
         if ('speechSynthesis' in window) {
-          cachedVoices = window.speechSynthesis.getVoices() || [];
+          const list = window.speechSynthesis.getVoices() || [];
+          if (list.length > 0) cachedVoices = list;
         }
       } catch (e) {}
-    }
-
-    function unlockAudioOnGesture() {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-          const buf = audioCtx.createBuffer(1, 1, 22050);
-          const src = audioCtx.createBufferSource();
-          src.buffer = buf;
-          src.connect(audioCtx.destination);
-          src.start(0);
-        }
-      } catch (e) {}
-
-      try {
-        if ('speechSynthesis' in window) {
-          const synth = window.speechSynthesis;
-          if (synth.paused) synth.resume();
-          loadVoices();
-        }
-      } catch (e) {}
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      try {
-        if (localStorage.getItem('mimi_n2_book_theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-          document.getElementById('themeIcon').className = 'fa-solid fa-sun';
-        }
-      } catch (e) {}
-
-      document.getElementById('headerCount').textContent = vocabData.length;
-      loadVoices();
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = loadVoices;
-      }
-
-      document.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && 'speechSynthesis' in window) {
-          try { window.speechSynthesis.resume(); } catch (e) {}
-        }
-      });
-
-      switchTab('list');
-      renderList();
-      renderFc();
-      updateBmCount();
-    });
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      try {
-        localStorage.setItem('mimi_n2_book_theme', isDark ? 'dark' : 'light');
-      } catch (e) {}
-      document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    }
-
-    function toggleSpeechSpeed() {
-      const speeds = [1.0, 0.8, 1.2];
-      speechRate = speeds[(speeds.indexOf(speechRate) + 1) % speeds.length];
-      document.getElementById('speedLabel').textContent = `${speechRate.toFixed(1)}x`;
-      showToast(`Tốc độ đọc: ${speechRate.toFixed(1)}x`);
     }
 
     function clearTtsTimer() {
       if (ttsKeepAliveTimer) {
         clearInterval(ttsKeepAliveTimer);
         ttsKeepAliveTimer = null;
-      }
-    }
-
-    function speakWithSpeechSynthesis(text) {
-      if (!('speechSynthesis' in window)) return false;
-      try {
-        const synth = window.speechSynthesis;
-        clearTtsTimer();
-        if (synth.paused) synth.resume();
-        synth.cancel();
-
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'ja-JP';
-        u.rate = speechRate;
-        u.volume = 1.0;
-
-        const jaVoice =
-          cachedVoices.find(v => (v.lang || '').toLowerCase() === 'ja-jp') ||
-          cachedVoices.find(v => (v.lang || '').toLowerCase().startsWith('ja'));
-        if (jaVoice) u.voice = jaVoice;
-
-        u.onend = clearTtsTimer;
-        u.onerror = clearTtsTimer;
-
-        synth.speak(u);
-
-        // Giữ cho iPadOS không bị treo TTS giữa chừng
-        let ticks = 0;
-        ttsKeepAliveTimer = setInterval(() => {
-          ticks++;
-          if (synth.paused) synth.resume();
-          if (!synth.speaking || ticks > 25) clearTtsTimer();
-        }, 250);
-
-        return true;
-      } catch (e) {
-        return false;
       }
     }
 
@@ -634,9 +556,7 @@
         audio.playbackRate = speechRate;
         currentAudio = audio;
         const p = audio.play();
-        if (p && p.catch) {
-          p.catch(() => showToast('Kiểm tra âm lượng media trên iPad'));
-        }
+        if (p && p.catch) p.catch(() => showToast('Kiểm tra âm lượng media trên iPad'));
       } catch (e) {
         showToast('Kiểm tra âm lượng media trên iPad');
       }
@@ -646,23 +566,57 @@
       const cleanText = String(text || '').replace(/\(お\)/g, 'お').trim();
       if (!cleanText) return;
 
-      unlockAudioOnGesture();
-
-      // Trên iPad PWA, speechSynthesis ổn định hơn khi gọi trực tiếp trong thao tác chạm
-      const started = speakWithSpeechSynthesis(cleanText);
-      if (!started) {
+      if (!('speechSynthesis' in window)) {
         speakWithAudioFallback(cleanText);
         return;
       }
 
-      // Nếu sau 600ms mà speechSynthesis không bắt đầu đọc (một số bản iPadOS chặn), thử MP3
-      setTimeout(() => {
-        try {
-          if (window.speechSynthesis && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
-            speakWithAudioFallback(cleanText);
-          }
-        } catch (e) {}
-      }, 600);
+      try {
+        const synth = window.speechSynthesis;
+        clearTtsTimer();
+        if (synth.paused) synth.resume();
+        synth.cancel();
+
+        const u = new SpeechSynthesisUtterance(cleanText);
+        u.lang = 'ja-JP';
+        u.rate = speechRate;
+        u.volume = 1.0;
+
+        const jaVoice =
+          cachedVoices.find(v => (v.lang || '').toLowerCase() === 'ja-jp') ||
+          cachedVoices.find(v => (v.lang || '').toLowerCase().startsWith('ja'));
+        if (jaVoice) u.voice = jaVoice;
+
+        u.onend = clearTtsTimer;
+        u.onerror = clearTtsTimer;
+        synth.speak(u);
+
+        let ticks = 0;
+        ttsKeepAliveTimer = setInterval(() => {
+          ticks++;
+          if (synth.paused) synth.resume();
+          if (!synth.speaking || ticks > 25) clearTtsTimer();
+        }, 250);
+
+        setTimeout(() => {
+          if (!synth.speaking && !synth.pending) speakWithAudioFallback(cleanText);
+        }, 650);
+      } catch (e) {
+        speakWithAudioFallback(cleanText);
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      safeSetStorage('mimi_n2_book_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    function toggleSpeechSpeed() {
+      const speeds = [1.0, 0.8, 1.2];
+      speechRate = speeds[(speeds.indexOf(speechRate) + 1) % speeds.length];
+      document.getElementById('speedLabel').textContent = `${speechRate.toFixed(1)}x`;
+      showToast(`Tốc độ đọc: ${speechRate.toFixed(1)}x`);
     }
 
     function showToast(msg) {
@@ -683,9 +637,9 @@
       if (tab === 'bookmarks') renderBookmarks();
     }
 
-    function toggleBookmark(num) {
-      const exists = bookmarks.includes(num);
-      bookmarks = exists ? bookmarks.filter(x => x !== num) : [...bookmarks, num];
+    function toggleBookmark(id) {
+      const exists = bookmarks.includes(id);
+      bookmarks = exists ? bookmarks.filter(x => x !== id) : [...bookmarks, id];
       safeSetStorage('mimi_n2_book_bm', bookmarks);
       updateBmCount();
       renderList();
@@ -697,15 +651,49 @@
       document.getElementById('bmCount').textContent = bookmarks.length;
     }
 
+    function updateHeaderMeta() {
+      const data = getActiveData();
+      document.getElementById('headerCount').textContent = data.length;
+      const sub = document.getElementById('deckSubtitle');
+      const heading = document.getElementById('listHeading');
+      const desc = document.getElementById('listDesc');
+      if (currentDeck === 'dungmori') {
+        sub.textContent = 'Kanji Dũng Mori N2';
+        heading.textContent = 'Danh sách Kanji Dũng Mori N2';
+        desc.textContent = 'Âm Hán Việt, Âm On/Kun, từ ghép & ví dụ mẫu (đã cập nhật tr.8, 12, 13).';
+      } else if (currentDeck === 'all') {
+        sub.textContent = 'Mimi + Dũng Mori N2';
+        heading.textContent = 'Danh sách tổng hợp (Mimi + Dũng Mori)';
+        desc.textContent = 'Học chung cả từ vựng Mimi kara Oboeru và Kanji Dũng Mori.';
+      } else {
+        sub.textContent = 'Unit 01–02';
+        heading.textContent = 'Danh sách từ vựng (chữ to)';
+        desc.textContent = 'Đầy đủ ví dụ, 連 (cụm từ), 合 (từ ghép), 関 (liên quan), 類/対.';
+      }
+    }
+
+    function switchDeck(deck) {
+      currentDeck = deck;
+      fcList = [...getActiveData()];
+      fcIdx = 0;
+      updateHeaderMeta();
+      renderList();
+      renderFc();
+      renderBookmarks();
+      resetQuiz();
+    }
+
     function renderCardHtml(item) {
-      const isBm = bookmarks.includes(item.num);
+      const uid = item.uid || `mimi-${item.num}`;
+      const isBm = bookmarks.includes(uid) || bookmarks.includes(item.num);
       const safeKanji = escapeJs(item.kanji);
+      const badgeLabel = item.tag || `#${item.num}`;
       return `
         <article class="bg-white dark:bg-slate-900 rounded-3xl border border-sage-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-start justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-3 py-1 rounded-full bg-sage-600 text-white text-xs font-extrabold">#${item.num}</span>
+                <span class="px-3 py-1 rounded-full bg-sage-600 text-white text-xs font-extrabold">${badgeLabel}</span>
                 <span class="px-3 py-1 rounded-full bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200 text-xs font-bold">${item.hanViet}</span>
               </div>
               <div class="flex items-baseline gap-3 flex-wrap mt-2">
@@ -718,7 +706,7 @@
               <button type="button" onclick="speakText('${safeKanji}')" aria-label="Nghe từ" class="w-11 h-11 rounded-2xl bg-sage-100 dark:bg-slate-800 text-sage-700 dark:text-sage-200 flex items-center justify-center">
                 <i class="fa-solid fa-volume-high"></i>
               </button>
-              <button type="button" onclick="toggleBookmark(${item.num})" aria-label="Lưu từ" class="w-11 h-11 rounded-2xl ${isBm ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'} flex items-center justify-center">
+              <button type="button" onclick="toggleBookmark('${escapeJs(uid)}')" aria-label="Lưu từ" class="w-11 h-11 rounded-2xl ${isBm ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'} flex items-center justify-center">
                 <i class="fa-${isBm ? 'solid' : 'regular'} fa-bookmark"></i>
               </button>
             </div>
@@ -753,11 +741,14 @@
 
     function renderList() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-      const filtered = vocabData.filter(v =>
+      const source = getActiveData();
+      const filtered = source.filter(v =>
         !q ||
-        String(v.num).includes(q) ||
+        String(v.num).toLowerCase().includes(q) ||
+        String(v.tag || '').toLowerCase().includes(q) ||
         v.kanji.toLowerCase().includes(q) ||
         v.reading.toLowerCase().includes(q) ||
+        v.hanViet.toLowerCase().includes(q) ||
         v.meaning.toLowerCase().includes(q)
       );
       document.getElementById('vocabList').innerHTML = filtered.length
@@ -766,7 +757,7 @@
     }
 
     function renderBookmarks() {
-      const saved = vocabData.filter(v => bookmarks.includes(v.num));
+      const saved = allStudyData.filter(v => bookmarks.includes(v.uid) || bookmarks.includes(v.num));
       document.getElementById('bmList').innerHTML = saved.length
         ? saved.map(renderCardHtml).join('')
         : '<div class="text-center py-12 text-slate-400 font-semibold">Chưa có từ nào được lưu.</div>';
@@ -776,7 +767,7 @@
       const item = fcList[fcIdx];
       if (!item) return;
       document.getElementById('fcInner').classList.remove('rotate-y-180');
-      document.getElementById('fcMeta').textContent = `#${item.num} • ${fcIdx + 1} / ${fcList.length}`;
+      document.getElementById('fcMeta').textContent = `${item.tag || '#' + item.num} • ${fcIdx + 1} / ${fcList.length}`;
       document.getElementById('fcKanji').textContent = item.kanji;
       document.getElementById('fcBackKanji').textContent = item.kanji;
       document.getElementById('fcBackReading').textContent = item.reading;
@@ -794,14 +785,15 @@
     }
 
     function flipFc() { document.getElementById('fcInner').classList.toggle('rotate-y-180'); }
-    function nextFc() { fcIdx = (fcIdx + 1) % fcList.length; renderFc(); }
-    function prevFc() { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFc(); }
-    function shuffleFc() { fcList = [...vocabData].sort(() => Math.random() - 0.5); fcIdx = 0; renderFc(); showToast('Đã trộn thẻ'); }
+    function nextFc() { if (fcList.length) { fcIdx = (fcIdx + 1) % fcList.length; renderFc(); } }
+    function prevFc() { if (fcList.length) { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFc(); } }
+    function shuffleFc() { fcList = [...getActiveData()].sort(() => Math.random() - 0.5); fcIdx = 0; renderFc(); showToast('Đã trộn thẻ'); }
     function speakCurrentFc() { if (fcList[fcIdx]) speakText(fcList[fcIdx].kanji); }
 
     function startQuiz() {
       const val = document.getElementById('quizCount').value;
-      const shuffled = [...vocabData].sort(() => Math.random() - 0.5);
+      const poolSource = getActiveData();
+      const shuffled = [...poolSource].sort(() => Math.random() - 0.5);
       qPool = val === 'all' ? shuffled : shuffled.slice(0, Math.min(Number(val), shuffled.length));
       qIdx = 0;
       qScore = 0;
@@ -815,17 +807,18 @@
     function renderQuiz() {
       qAnswered = false;
       const cur = qPool[qIdx];
+      const poolSource = getActiveData();
       document.getElementById('qIndex').textContent = qIdx + 1;
       document.getElementById('qScore').textContent = qScore;
       document.getElementById('qKanji').textContent = cur.kanji;
       document.getElementById('qExplain').classList.add('hidden');
       document.getElementById('qNextBtn').classList.add('hidden');
 
-      const distractors = vocabData.filter(v => v.num !== cur.num).sort(() => Math.random() - 0.5).slice(0, 3);
+      const distractors = poolSource.filter(v => v.uid !== cur.uid).sort(() => Math.random() - 0.5).slice(0, 3);
       const opts = [cur, ...distractors].sort(() => Math.random() - 0.5);
 
       document.getElementById('qOptions').innerHTML = opts.map((o, i) => `
-        <button type="button" onclick="answerQuiz(this, ${o.num}, ${cur.num})" class="q-opt text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-sage-200 dark:border-slate-800 font-bold text-sm sm:text-base hover:border-sage-500 transition flex items-center gap-3">
+        <button type="button" onclick="answerQuiz(this, '${escapeJs(o.uid)}', '${escapeJs(cur.uid)}')" class="q-opt text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-sage-200 dark:border-slate-800 font-bold text-sm sm:text-base hover:border-sage-500 transition flex items-center gap-3">
           <span class="w-8 h-8 rounded-xl bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200 text-xs font-extrabold flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span>
           <span>${o.meaning}</span>
         </button>
@@ -873,6 +866,22 @@
     function speakQuizWord() {
       if (qPool[qIdx]) speakText(qPool[qIdx].kanji);
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (safeGetStorage('mimi_n2_book_theme', 'light') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').className = 'fa-solid fa-sun';
+      }
+      loadVoices();
+      if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+      }
+      updateHeaderMeta();
+      updateBmCount();
+      switchTab('list');
+      renderList();
+      renderFc();
+    });
   </script>
 </body>
 </html>
