@@ -61,7 +61,7 @@
             耳から覚える <span class="text-sage-600 dark:text-sage-300">N2</span>
           </h1>
           <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">
-            Unit 01 • 名詞 A • Bản chữ to
+            Unit 01 • 名詞 A • Audio Chuẩn iPad
           </p>
         </div>
       </div>
@@ -136,16 +136,15 @@
               <i class="fa-solid fa-volume-high text-lg"></i>
             </button>
             <div id="fcKanji" class="font-jp font-black text-6xl sm:text-8xl text-slate-900 dark:text-white tracking-wide">人生</div>
-            <div id="fcReading" class="font-jp text-2xl sm:text-3xl font-bold text-sage-800 dark:text-sage-200 mt-4">じんせい</div>
-            <div id="fcMeaning" class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-slate-100 mt-3">Cuộc sống</div>
-            <p class="text-xs font-bold text-sage-800/75 dark:text-sage-200/75 mt-6">Chạm để lật xem ví dụ & ghi chú</p>
+            <p class="text-xs font-bold text-sage-800/75 dark:text-sage-200/75 mt-8">Chạm để lật xem Hiragana, nghĩa & ví dụ</p>
           </div>
 
           <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl border-2 border-sage-400 dark:border-sage-600 shadow-lg p-6 overflow-y-auto space-y-4">
-            <div class="flex items-baseline justify-between border-b border-sage-100 dark:border-slate-800 pb-3">
-              <div>
+            <div class="flex items-baseline justify-between flex-wrap gap-2 border-b border-sage-100 dark:border-slate-800 pb-3">
+              <div class="flex items-baseline flex-wrap gap-2">
                 <span id="fcBackKanji" class="font-jp text-3xl font-black">人生</span>
-                <span id="fcBackHanViet" class="ml-2 text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200">NHÂN SINH</span>
+                <span id="fcBackReading" class="font-jp text-xl font-bold text-sage-700 dark:text-sage-300">じんせい</span>
+                <span id="fcBackHanViet" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200">NHÂN SINH</span>
               </div>
               <span id="fcBackMeaning" class="text-base font-extrabold text-sage-700 dark:text-sage-300">Cuộc sống</span>
             </div>
@@ -204,7 +203,7 @@
               <i class="fa-solid fa-volume-high"></i>
             </button>
           </div>
-          <p id="qReading" class="font-jp text-lg font-bold text-sage-700 dark:text-sage-300">じんせい</p>
+          <p class="text-xs font-semibold text-slate-400">Chọn nghĩa đúng cho chữ Kanji trên</p>
         </div>
 
         <div id="qOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -393,6 +392,7 @@
     let bookmarks = safeGetStorage('mimi_n2_book_bm', []);
     let speechRate = 1.0;
     let cachedVoices = [];
+    let currentAudio = null;
     let fcList = [...vocabData];
     let fcIdx = 0;
 
@@ -443,39 +443,51 @@
       showToast(`Tốc độ đọc: ${speechRate.toFixed(1)}x`);
     }
 
-    function speakText(text) {
+    function fallbackTts(text) {
       if (!('speechSynthesis' in window)) {
-        showToast('Thiết bị không hỗ trợ đọc tiếng Nhật');
+        showToast('Vui lòng bật âm lượng media trên iPad');
         return;
       }
       try {
         const synth = window.speechSynthesis;
         if (synth.paused) synth.resume();
         synth.cancel();
-
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'ja-JP';
         u.rate = speechRate;
-
-        const voices = synth.getVoices();
-        if (voices && voices.length) cachedVoices = voices;
         const jaVoice = cachedVoices.find(v => (v.lang || '').toLowerCase().startsWith('ja'));
         if (jaVoice) u.voice = jaVoice;
-
-        let started = false;
-        u.onstart = () => { started = true; };
-        u.onerror = () => {
-          showToast('Không phát được âm thanh (kiểm tra nút gạt im lặng iPad)');
-        };
-
         synth.speak(u);
-
-        setTimeout(() => {
-          if (!started && synth.paused) synth.resume();
-        }, 120);
       } catch (e) {
-        showToast('Lỗi phát âm thanh trên iPad');
+        showToast('Vui lòng tăng âm lượng media trên iPad');
       }
+    }
+
+    function speakText(text) {
+      const cleanText = String(text || '').replace(/\(お\)/g, 'お').trim();
+      if (!cleanText) return;
+
+      if (currentAudio) {
+        try {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        } catch (e) {}
+      }
+
+      const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ja&q=${encodeURIComponent(cleanText)}`;
+      const audio = new Audio(url);
+      audio.playbackRate = speechRate;
+      currentAudio = audio;
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          fallbackTts(cleanText);
+        });
+      }
+      audio.onerror = () => {
+        fallbackTts(cleanText);
+      };
     }
 
     function showToast(msg) {
@@ -593,9 +605,8 @@
       document.getElementById('fcInner').classList.remove('rotate-y-180');
       document.getElementById('fcMeta').textContent = `#${item.num} • ${fcIdx + 1} / ${fcList.length}`;
       document.getElementById('fcKanji').textContent = item.kanji;
-      document.getElementById('fcReading').textContent = item.reading;
-      document.getElementById('fcMeaning').textContent = item.meaning;
       document.getElementById('fcBackKanji').textContent = item.kanji;
+      document.getElementById('fcBackReading').textContent = item.reading;
       document.getElementById('fcBackHanViet').textContent = item.hanViet;
       document.getElementById('fcBackMeaning').textContent = item.meaning;
       document.getElementById('fcBackExamples').innerHTML = (item.examples || []).map(ex => `
@@ -634,7 +645,6 @@
       document.getElementById('qIndex').textContent = qIdx + 1;
       document.getElementById('qScore').textContent = qScore;
       document.getElementById('qKanji').textContent = cur.kanji;
-      document.getElementById('qReading').textContent = cur.reading;
       document.getElementById('qExplain').classList.add('hidden');
       document.getElementById('qNextBtn').classList.add('hidden');
 
@@ -661,11 +671,11 @@
         document.getElementById('qScore').textContent = qScore;
         btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
         ex.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/30 text-sm space-y-1';
-        ex.innerHTML = `<p class="font-extrabold text-emerald-700 dark:text-emerald-300">Chính xác!</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
+        ex.innerHTML = `<p class="font-extrabold text-emerald-700 dark:text-emerald-300">Chính xác! ${cur.kanji}（${cur.reading}）— ${cur.meaning}</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
       } else {
         btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
         ex.className = 'rounded-2xl p-4 border border-rose-200 bg-rose-50 dark:bg-rose-950/30 text-sm space-y-1';
-        ex.innerHTML = `<p class="font-extrabold text-rose-700 dark:text-rose-300">Đáp án đúng: ${cur.meaning}</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
+        ex.innerHTML = `<p class="font-extrabold text-rose-700 dark:text-rose-300">Đáp án đúng: ${cur.kanji}（${cur.reading}）— ${cur.meaning}</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
       }
       ex.classList.remove('hidden');
       document.getElementById('qNextBtn').classList.remove('hidden');
