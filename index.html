@@ -495,6 +495,8 @@
     let speechRate = 1.0;
     let cachedVoices = [];
     let currentAudio = null;
+    let audioCtx = null;
+    let ttsKeepAliveTimer = null;
     let fcList = [...vocabData];
     let fcIdx = 0;
 
@@ -507,6 +509,29 @@
       try {
         if ('speechSynthesis' in window) {
           cachedVoices = window.speechSynthesis.getVoices() || [];
+        }
+      } catch (e) {}
+    }
+
+    function unlockAudioOnGesture() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          const buf = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(audioCtx.destination);
+          src.start(0);
+        }
+      } catch (e) {}
+
+      try {
+        if ('speechSynthesis' in window) {
+          const synth = window.speechSynthesis;
+          if (synth.paused) synth.resume();
+          loadVoices();
         }
       } catch (e) {}
     }
@@ -524,6 +549,13 @@
       if ('speechSynthesis' in window) {
         window.speechSynthesis.onvoiceschanged = loadVoices;
       }
+
+      document.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && 'speechSynthesis' in window) {
+          try { window.speechSynthesis.resume(); } catch (e) {}
+        }
+      });
 
       switchTab('list');
       renderList();
@@ -546,23 +578,67 @@
       showToast(`Tốc độ đọc: ${speechRate.toFixed(1)}x`);
     }
 
-    function fallbackTts(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Vui lòng bật âm lượng media trên iPad');
-        return;
+    function clearTtsTimer() {
+      if (ttsKeepAliveTimer) {
+        clearInterval(ttsKeepAliveTimer);
+        ttsKeepAliveTimer = null;
       }
+    }
+
+    function speakWithSpeechSynthesis(text) {
+      if (!('speechSynthesis' in window)) return false;
       try {
         const synth = window.speechSynthesis;
+        clearTtsTimer();
         if (synth.paused) synth.resume();
         synth.cancel();
+
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'ja-JP';
         u.rate = speechRate;
-        const jaVoice = cachedVoices.find(v => (v.lang || '').toLowerCase().startsWith('ja'));
+        u.volume = 1.0;
+
+        const jaVoice =
+          cachedVoices.find(v => (v.lang || '').toLowerCase() === 'ja-jp') ||
+          cachedVoices.find(v => (v.lang || '').toLowerCase().startsWith('ja'));
         if (jaVoice) u.voice = jaVoice;
+
+        u.onend = clearTtsTimer;
+        u.onerror = clearTtsTimer;
+
         synth.speak(u);
+
+        // Giữ cho iPadOS không bị treo TTS giữa chừng
+        let ticks = 0;
+        ttsKeepAliveTimer = setInterval(() => {
+          ticks++;
+          if (synth.paused) synth.resume();
+          if (!synth.speaking || ticks > 25) clearTtsTimer();
+        }, 250);
+
+        return true;
       } catch (e) {
-        showToast('Vui lòng tăng âm lượng media trên iPad');
+        return false;
+      }
+    }
+
+    function speakWithAudioFallback(text) {
+      try {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        }
+        const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ja&q=${encodeURIComponent(text)}`;
+        const audio = new Audio(url);
+        audio.playsInline = true;
+        audio.playbackRate = speechRate;
+        currentAudio = audio;
+        const p = audio.play();
+        if (p && p.catch) {
+          p.catch(() => showToast('Kiểm tra âm lượng media trên iPad'));
+        }
+      } catch (e) {
+        showToast('Kiểm tra âm lượng media trên iPad');
       }
     }
 
@@ -570,23 +646,23 @@
       const cleanText = String(text || '').replace(/\(お\)/g, 'お').trim();
       if (!cleanText) return;
 
-      if (currentAudio) {
+      unlockAudioOnGesture();
+
+      // Trên iPad PWA, speechSynthesis ổn định hơn khi gọi trực tiếp trong thao tác chạm
+      const started = speakWithSpeechSynthesis(cleanText);
+      if (!started) {
+        speakWithAudioFallback(cleanText);
+        return;
+      }
+
+      // Nếu sau 600ms mà speechSynthesis không bắt đầu đọc (một số bản iPadOS chặn), thử MP3
+      setTimeout(() => {
         try {
-          currentAudio.pause();
-          currentAudio.currentTime = 0;
+          if (window.speechSynthesis && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+            speakWithAudioFallback(cleanText);
+          }
         } catch (e) {}
-      }
-
-      const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ja&q=${encodeURIComponent(cleanText)}`;
-      const audio = new Audio(url);
-      audio.playbackRate = speechRate;
-      currentAudio = audio;
-
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => fallbackTts(cleanText));
-      }
-      audio.onerror = () => fallbackTts(cleanText);
+      }, 600);
     }
 
     function showToast(msg) {
