@@ -49,7 +49,7 @@
 </head>
 <body class="bg-sage-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
-  <!-- Header -->
+  <!-- Header cố định trên cùng -->
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-sage-200 dark:border-slate-800 shadow-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('list')">
@@ -81,21 +81,34 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
+    <!-- Thanh điều hướng cố định: Tabs + Nút Ẩn/Hiện Hiragana + Ô Tìm kiếm trên cùng 1 hàng -->
     <nav class="max-w-5xl mx-auto px-3 sm:px-6 overflow-x-auto no-scrollbar border-t border-sage-100 dark:border-slate-800">
-      <div class="flex gap-2 py-2 min-w-max">
-        <button type="button" onclick="switchTab('list')" data-tab="list" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
-          <i class="fa-solid fa-list"></i><span>Danh sách từ</span>
-        </button>
-        <button type="button" onclick="switchTab('flashcard')" data-tab="flashcard" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
-          <i class="fa-solid fa-clone"></i><span>Flashcard 3D</span>
-        </button>
-        <button type="button" onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
-          <i class="fa-solid fa-pen-to-square"></i><span>Trắc nghiệm</span>
-        </button>
-        <button type="button" onclick="switchTab('bookmarks')" data-tab="bookmarks" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
-          <i class="fa-solid fa-bookmark"></i><span>Đã lưu (<span id="bmCount">0</span>)</span>
-        </button>
+      <div class="flex items-center justify-between gap-2 py-2 min-w-max">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="switchTab('list')" data-tab="list" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-list"></i><span>Danh sách</span>
+          </button>
+          <button type="button" onclick="switchTab('flashcard')" data-tab="flashcard" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-clone"></i><span>Flashcard 3D</span>
+          </button>
+          <button type="button" onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-pen-to-square"></i><span>Trắc nghiệm</span>
+          </button>
+          <button type="button" onclick="switchTab('bookmarks')" data-tab="bookmarks" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-bookmark"></i><span>Đã lưu (<span id="bmCount">0</span>)</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-sage-200 dark:border-slate-700 shrink-0">
+          <button type="button" id="toggleReadingBtn" onclick="toggleShowReading()" class="px-3 py-2 rounded-xl bg-sage-200 dark:bg-slate-800 text-sage-900 dark:text-sage-100 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-sage-300 dark:hover:bg-slate-700 transition whitespace-nowrap">
+            <i id="toggleReadingIcon" class="fa-solid fa-eye"></i>
+            <span id="toggleReadingText">Ẩn Hiragana</span>
+          </button>
+          <div class="relative w-36 sm:w-48 md:w-56">
+            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
+            <input id="searchInput" oninput="handleSearchInput()" type="text" placeholder="Tìm số, Kanji..." class="w-full pl-8 pr-2.5 py-2 rounded-xl bg-sage-50 dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sage-500">
+          </div>
+        </div>
       </div>
     </nav>
   </header>
@@ -112,21 +125,9 @@
 
     <!-- DANH SÁCH -->
     <section id="tab-list" class="tab-section space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 id="listHeading" class="text-2xl font-extrabold">Danh sách từ vựng (chữ to)</h2>
-          <p id="listDesc" class="text-sm text-slate-500 dark:text-slate-400">Đầy đủ ví dụ, 連 (cụm từ), 合 (từ ghép), 関 (liên quan), 類/対.</p>
-        </div>
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <button type="button" id="toggleReadingBtn" onclick="toggleShowReading()" class="px-4 py-2.5 rounded-xl bg-sage-200 dark:bg-slate-800 text-sage-900 dark:text-sage-100 text-sm font-bold flex items-center justify-center gap-2 hover:bg-sage-300 dark:hover:bg-slate-700 transition shrink-0">
-            <i id="toggleReadingIcon" class="fa-solid fa-eye"></i>
-            <span id="toggleReadingText">Ẩn Hiragana</span>
-          </button>
-          <div class="relative sm:w-72">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-            <input id="searchInput" oninput="renderList()" type="text" placeholder="Tìm số, Kanji, nghĩa..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-sage-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
-          </div>
-        </div>
+      <div class="space-y-1">
+        <h2 id="listHeading" class="text-xl sm:text-2xl font-extrabold">Danh sách từ vựng</h2>
+        <p id="listDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Đầy đủ ví dụ, 連 (cụm từ), 合 (từ ghép), 関 (liên quan), 類/対.</p>
       </div>
       <div id="vocabList" class="space-y-5"></div>
     </section>
@@ -241,13 +242,7 @@
 
     <!-- ĐÃ LƯU -->
     <section id="tab-bookmarks" class="tab-section hidden space-y-4">
-      <div class="flex items-center justify-between gap-3">
-        <h2 class="text-2xl font-extrabold">Từ đã lưu</h2>
-        <button type="button" onclick="toggleShowReading()" class="px-4 py-2 rounded-xl bg-sage-200 dark:bg-slate-800 text-sage-900 dark:text-sage-100 text-xs font-bold flex items-center gap-2 hover:bg-sage-300 dark:hover:bg-slate-700 transition">
-          <i class="fa-solid fa-eye reading-eye-icon"></i>
-          <span class="reading-eye-text">Ẩn Hiragana</span>
-        </button>
-      </div>
+      <h2 class="text-2xl font-extrabold">Từ đã lưu</h2>
       <div id="bmList" class="space-y-4"></div>
     </section>
 
@@ -678,13 +673,6 @@
       const text = document.getElementById('toggleReadingText');
       if (icon) icon.className = showReading ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
       if (text) text.textContent = showReading ? 'Ẩn Hiragana' : 'Hiện Hiragana';
-
-      document.querySelectorAll('.reading-eye-icon').forEach(el => {
-        el.className = `fa-solid ${showReading ? 'fa-eye' : 'fa-eye-slash'} reading-eye-icon`;
-      });
-      document.querySelectorAll('.reading-eye-text').forEach(el => {
-        el.textContent = showReading ? 'Ẩn Hiragana' : 'Hiện Hiragana';
-      });
     }
 
     function toggleShowReading() {
@@ -694,6 +682,16 @@
       renderList();
       renderBookmarks();
       showToast(showReading ? 'Đã hiện Hiragana' : 'Đã ẩn Hiragana');
+    }
+
+    function handleSearchInput() {
+      const listSec = document.getElementById('tab-list');
+      const bmSec = document.getElementById('tab-bookmarks');
+      if (listSec.classList.contains('hidden') && bmSec.classList.contains('hidden')) {
+        switchTab('list');
+      }
+      renderList();
+      renderBookmarks();
     }
 
     function loadVoices() {
@@ -799,8 +797,8 @@
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.className = b.dataset.tab === tab
-          ? 'nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 bg-sage-600 text-white shadow'
-          : 'nav-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-sage-100 dark:hover:bg-slate-800';
+          ? 'nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap bg-sage-600 text-white shadow'
+          : 'nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-sage-100 dark:hover:bg-slate-800';
       });
       if (tab === 'bookmarks') renderBookmarks();
     }
@@ -958,7 +956,17 @@
     }
 
     function renderBookmarks() {
-      const saved = allStudyData.filter(v => bookmarks.includes(v.uid) || bookmarks.includes(v.num));
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const saved = allStudyData.filter(v =>
+        (bookmarks.includes(v.uid) || bookmarks.includes(v.num)) &&
+        (!q ||
+          String(v.num).toLowerCase().includes(q) ||
+          String(v.tag || '').toLowerCase().includes(q) ||
+          v.kanji.toLowerCase().includes(q) ||
+          v.reading.toLowerCase().includes(q) ||
+          v.hanViet.toLowerCase().includes(q) ||
+          v.meaning.toLowerCase().includes(q))
+      );
       document.getElementById('bmList').innerHTML = saved.length
         ? saved.map(renderCardHtml).join('')
         : '<div class="text-center py-12 text-slate-400 font-semibold">Chưa có từ nào được lưu.</div>';
