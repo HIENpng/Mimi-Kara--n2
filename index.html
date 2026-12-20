@@ -70,7 +70,7 @@
         <select id="deckSelect" onchange="switchDeck(this.value)" aria-label="Chọn bộ học" class="px-3 py-2 rounded-xl bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200 text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-sage-500">
           <option value="mimi">Từ vựng Mimi N2</option>
           <option value="dungmori">Kanji Dũng Mori N2</option>
-          <option value="all">Gộp cả hai</option>
+          <option value="all">Gộp tất cả</option>
         </select>
         <button type="button" onclick="toggleSpeechSpeed()" class="px-3 py-2 rounded-xl bg-sage-100 dark:bg-slate-800 text-sage-800 dark:text-sage-200 text-xs font-extrabold">
           <i class="fa-solid fa-gauge-high mr-1"></i><span id="speedLabel">1.0x</span>
@@ -466,24 +466,119 @@
     ];
 
     const dungMoriKanjiData = [
-      { deck: 'dungmori', tag: 'Dũng Mori • Bài 1', kanji: '察', reading: 'さつ (さっ-する)', hanViet: 'SÁT', meaning: 'Đoán, suy đoán, thông cảm', examples: [{ jp: '事情を察して黙っていた。', vi: 'Đoán được tình hình nên đã im lặng.' }, { jp: '警察が事件を察知した。', vi: 'Cảnh sát đã phát hiện ra vụ việc.' }], extras: [{ tag: '音', text: 'サツ' }, { tag: '訓', text: '察する' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Bài 1', kanji: '誇', reading: 'こ (ほこ-る / ほこ-り)', hanViet: 'KHOA', meaning: 'Tự hào, hãnh diện', examples: [{ jp: '日本の技術力を誇る。', vi: 'Tự hào về năng lực kỹ thuật của Nhật Bản.' }, { jp: '優勝は私たちの誇りだ。', vi: 'Chức vô địch là niềm tự hào của chúng tôi.' }], extras: [{ tag: '訓', text: '誇る、誇り' }, { tag: '合', text: '自慢' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Bài 2', kanji: '犠', reading: 'ぎ', hanViet: 'HY', meaning: 'Hy sinh', examples: [{ jp: '多くの犠牲者が出た。', vi: 'Đã có nhiều nạn nhân hy sinh.' }, { jp: '家族のために自分を犠牲にする。', vi: 'Hy sinh bản thân vì gia đình.' }], extras: [{ tag: '合', text: '犠牲' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Bài 2', kanji: '促', reading: 'そく (うなが-す)', hanViet: 'XÚC', meaning: 'Thúc giục, đôn đốc', examples: [{ jp: '早期の解決を促す。', vi: 'Thúc giục giải quyết sớm.' }, { jp: '提出を促すメールを送った。', vi: 'Đã gửi email đôn đốc nộp bài.' }], extras: [{ tag: '訓', text: '促す' }, { tag: '合', text: '促進' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Bài 3', kanji: '妥', reading: 'だ', hanViet: 'THỎA', meaning: 'Thỏa hiệp, thỏa đáng', examples: [{ jp: '双方の意見が妥協した。', vi: 'Ý kiến hai bên đã thỏa hiệp.' }, { jp: '妥当な判断だと思う。', vi: 'Tôi nghĩ đó là phán đoán thỏa đáng.' }], extras: [{ tag: '合', text: '妥協、妥当' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Bài 3', kanji: '徴', reading: 'ちょう', hanViet: 'TRƯNG', meaning: 'Triệu chứng, dấu hiệu, đặc trưng', examples: [{ jp: '景気回復の徴候が見られる。', vi: 'Thấy dấu hiệu kinh tế phục hồi.' }, { jp: '特徴をわかりやすく説明する。', vi: 'Giải thích đặc trưng một cách dễ hiểu.' }], extras: [{ tag: '合', text: '特徴、徴候' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '井', reading: 'ショウ / い', hanViet: 'TỈNH', meaning: 'Cái giếng', examples: [{ jp: '井戸', vi: 'Cái giếng' }, { jp: '井戸水を飲んだ。', vi: 'Tôi đã uống nước giếng.' }, { jp: '天井に何かがくっついてる。', vi: 'Có cái gì đó dính trên trần nhà.' }], extras: [{ tag: '音', text: 'ショウ' }, { tag: '訓', text: 'い' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '丼', reading: 'どんぶり / どん', hanViet: 'TÍNH', meaning: 'Cơm bát tô (cơm thịt, cơm cá...)', examples: [{ jp: '丼のふちがかけている。', vi: 'Cạnh của cái tô bị mẻ.' }, { jp: '天丼やカツ丼を食べたい。', vi: 'Tôi muốn ăn cơm tempura hoặc cơm thịt cốt lết.' }], extras: [{ tag: '訓', text: 'どんぶり、どん' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '囲', reading: 'イ / かこ-む', hanViet: 'VI', meaning: 'Bao quanh, vây quanh, phạm vi', examples: [{ jp: '家族が料理を囲んでいる。', vi: 'Gia đình quây quần bên bữa ăn.' }, { jp: '自分の周りをおもちゃで囲う。', vi: 'Quây đồ chơi xung quanh mình.' }, { jp: 'テストの範囲が広い。', vi: 'Phạm vi bài kiểm tra rất rộng.' }, { jp: '強盗を包囲する。', vi: 'Bao vây tên cướp.' }, { jp: '周囲', vi: 'Chu vi' }], extras: [{ tag: '音', text: 'イ' }, { tag: '訓', text: 'かこむ' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '免', reading: 'メン / まぬか-れる', hanViet: 'MIỄN', meaning: 'Miễn, thoát khỏi, bằng lái', examples: [{ jp: '免許を取得した。', vi: 'Thi được bằng.' }, { jp: '免税店', vi: 'Cửa hàng miễn thuế' }, { jp: '免疫力を高める。', vi: 'Tăng cường khả năng miễn dịch.' }, { jp: '運転免許証には個人情報が記載されている。', vi: 'Trên bằng lái xe có ghi thông tin cá nhân.' }], extras: [{ tag: '音', text: 'メン' }, { tag: '訓', text: 'まぬかれる' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '晩', reading: 'バン', hanViet: 'VÃN', meaning: 'Buổi tối, tối', examples: [{ jp: '毎晩勉強する。', vi: 'Tôi học vào mỗi tối.' }, { jp: '晩ご飯を作る。', vi: 'Nấu cơm tối.' }], extras: [{ tag: '音', text: 'バン' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.8', kanji: '逸', reading: 'イツ / そ-れる / そ-らす', hanViet: 'DẬT', meaning: 'Xuất sắc, lạc lối, chệch hướng', examples: [{ jp: 'こんな素晴らしい逸材はなかなかない。', vi: 'Một tài năng xuất sắc như thế này rất hiếm gặp.' }, { jp: '話が逸脱する。', vi: 'Câu chuyện bị sai lệch.' }, { jp: '話が逸れる。', vi: 'Đánh trống lảng câu chuyện.' }, { jp: '都合が悪いとき、話を逸らす。', vi: 'Khi gặp bất lợi, tôi sẽ lờ câu chuyện đi.' }], extras: [{ tag: '音', text: 'イツ' }, { tag: '訓', text: 'それる、そらす' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.12', kanji: '民', reading: 'ミン / たみ', hanViet: 'DÂN', meaning: 'Dân, nhân dân', examples: [{ jp: '日本は政治に民意が反映されやすい。', vi: 'Lòng dân dễ dàng được phản ánh qua chính trị ở Nhật.' }, { jp: '国民性', vi: 'Tính dân tộc' }, { jp: '移民を受け入れる。', vi: 'Tiếp nhận dân di cư.' }, { jp: '民の意見', vi: 'Ý kiến của dân' }, { jp: '民主主義', vi: 'Chủ nghĩa dân chủ' }, { jp: '民間企業で働く。', vi: 'Làm việc ở doanh nghiệp tư nhân.' }], extras: [{ tag: '音', text: 'ミン' }, { tag: '訓', text: 'たみ' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.12', kanji: '眠', reading: 'ミン / ねむ-る / ねむ-い', hanViet: 'MIÊN', meaning: 'Ngủ, buồn ngủ', examples: [{ jp: 'ぐっすり眠った。', vi: 'Tôi đã ngủ rất say.' }, { jp: '睡眠不足', vi: 'Thiếu ngủ' }, { jp: '仮眠をとる。', vi: 'Chợp mắt.' }, { jp: '授業の間に居眠りした。', vi: 'Tôi đã ngủ gật trong giờ học.' }], extras: [{ tag: '音', text: 'ミン' }, { tag: '訓', text: 'ねむる、ねむい' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.12', kanji: '罠', reading: 'わな', hanViet: 'MÂN', meaning: 'Cái bẫy', examples: [{ jp: '罠', vi: 'Cái bẫy' }], extras: [{ tag: '訓', text: 'わな' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.13', kanji: '祭', reading: 'サイ / まつ-る / まつ-り', hanViet: 'TẾ', meaning: 'Lễ hội, thờ cúng', examples: [{ jp: '祖先を祭る。', vi: 'Thờ cúng tổ tiên.' }, { jp: '祭日', vi: 'Ngày lễ' }, { jp: '文化祭が行われる。', vi: 'Lễ hội văn hóa được tổ chức.' }], extras: [{ tag: '音', text: 'サイ' }, { tag: '訓', text: 'まつる、まつり' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.13', kanji: '察', reading: 'サツ', hanViet: 'SÁT', meaning: 'Quan sát, điều tra, khám', examples: [{ jp: '警察署', vi: 'Sở Cảnh sát' }, { jp: '原因を考察する。', vi: 'Tìm hiểu cặn kẽ nguyên nhân.' }, { jp: '今日はいつもと違うお医者さんが診察してくれた。', vi: 'Bác sĩ khám cho tôi ngày hôm nay khác với bác sĩ mọi khi.' }, { jp: '人の気持ちを察する。', vi: 'Hiểu được cảm xúc của người khác.' }, { jp: '観察する', vi: 'Thị sát, quan sát' }], extras: [{ tag: '音', text: 'サツ' }] },
-      { deck: 'dungmori', tag: 'Dũng Mori • Tr.13', kanji: '際', reading: 'サイ / きわ', hanViet: 'TẾ', meaning: 'Ranh giới, dịp, lúc, quốc tế', examples: [{ jp: '際どい話', vi: 'Câu chuyện tế nhị' }, { jp: '窓際の席に座る。', vi: 'Ngồi ghế bên khung cửa sổ.' }, { jp: 'お困りの際はいつでもご連絡ください。', vi: 'Hãy liên lạc cho chúng tôi bất cứ khi nào bạn gặp khó khăn.' }, { jp: '彼と交際している。', vi: 'Tôi đang hẹn hò với anh ấy.' }, { jp: '国際結婚', vi: 'Kết hôn với người nước ngoài' }, { jp: '国際的に有名な人', vi: 'Người nổi tiếng tầm cỡ quốc tế' }], extras: [{ tag: '音', text: 'サイ' }, { tag: '訓', text: 'きわ' }] }
+      {
+        tag: 'Dũng Mori • Tr.8', kanji: '井', reading: 'On: ショウ • Kun: い', hanViet: 'TỈNH', meaning: 'Cái giếng',
+        examples: [{ jp: '井戸', vi: 'Cái giếng' }, { jp: '井戸水を飲んだ。', vi: 'Tôi đã uống nước giếng.' }],
+        vocab: [
+          { jp: '井戸', reading: 'いど', hv: 'TỈNH HỘ', vi: 'Cái giếng', ex: '井戸水を飲んだ。' },
+          { jp: '天井', reading: 'てんじょう', hv: 'THIÊN TỈNH', vi: 'Trần nhà', ex: '天井に何かがくっついてる。' }
+        ],
+        extras: [{ tag: '音', text: 'ショウ' }, { tag: '訓', text: 'い' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.8', kanji: '丼', reading: 'On: — • Kun: どんぶり / どん', hanViet: 'TÍNH', meaning: 'Cơm bát tô (cơm thịt, cơm cá...)',
+        examples: [{ jp: '天丼やカツ丼を食べたい。', vi: 'Tôi muốn ăn cơm tempura hoặc cơm thịt cốt lết.' }],
+        vocab: [
+          { jp: '天丼', reading: 'てんどん', hv: 'THIÊN TÍNH', vi: 'Cơm tempura bát tô', ex: '天丼やカツ丼を食べたい。' },
+          { jp: 'カツ丼', reading: 'かつどん', hv: 'TÍNH', vi: 'Cơm thịt cốt lết bát tô', ex: '天丼やカツ丼を食べたい。' }
+        ],
+        extras: [{ tag: '訓', text: 'どんぶり、どん' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.8', kanji: '囲', reading: 'On: イ • Kun: かこむ', hanViet: 'VI', meaning: 'Bao quanh, vây quanh, phạm vi',
+        examples: [{ jp: '周囲', vi: 'Chu vi' }, { jp: '強盗を包囲する。', vi: 'Bao vây tên cướp.' }],
+        vocab: [
+          { jp: '包囲', reading: 'ほうい', hv: 'BAO VI', vi: 'Bao vây', ex: '強盗を包囲する。' },
+          { jp: '周囲', reading: 'しゅうい', hv: 'CHU VI', vi: 'Chu vi, xung quanh', ex: '周囲' }
+        ],
+        extras: [{ tag: '音', text: 'イ' }, { tag: '訓', text: 'かこむ' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.8', kanji: '免', reading: 'On: メン • Kun: まぬかれる', hanViet: 'MIỄN', meaning: 'Miễn, thoát khỏi, bằng lái',
+        examples: [{ jp: '免許を取得した。', vi: 'Thi được bằng.' }, { jp: '免税店', vi: 'Cửa hàng miễn thuế' }],
+        vocab: [
+          { jp: '免許', reading: 'めんきょ', hv: 'MIỄN HỨ', vi: 'Bằng lái, giấy phép', ex: '免許を取得した。' },
+          { jp: '免税店', reading: 'めんぜいてん', hv: 'MIỄN THUẾ ĐIẾM', vi: 'Cửa hàng miễn thuế', ex: '免税店' },
+          { jp: '免疫力', reading: 'めんえきりょく', hv: 'MIỄN DỊCH LỰC', vi: 'Khả năng miễn dịch', ex: '免疫力を高める。' },
+          { jp: '運転免許証', reading: 'うんてんめんきょしょう', hv: 'MIỄN HỨ CHỨNG', vi: 'Bằng lái xe', ex: '運転免許証には個人情報が記載されている。' }
+        ],
+        extras: [{ tag: '音', text: 'メン' }, { tag: '訓', text: 'まぬかれる' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.8', kanji: '晩', reading: 'On: バン • Kun: —', hanViet: 'VÃN', meaning: 'Buổi tối, tối',
+        examples: [{ jp: '毎晩勉強する。', vi: 'Tôi học vào mỗi tối.' }, { jp: '晩ご飯を作る。', vi: 'Nấu cơm tối.' }],
+        vocab: [
+          { jp: '毎晩', reading: 'まいばん', hv: 'MỖI VÃN', vi: 'Mỗi tối', ex: '毎晩勉強する。' },
+          { jp: '晩ご飯', reading: 'ばんごはん', hv: 'VÃN PHẠN', vi: 'Cơm tối', ex: '晩ご飯を作る。' }
+        ],
+        extras: [{ tag: '音', text: 'バン' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.8', kanji: '逸', reading: 'On: イツ • Kun: それる / そらす', hanViet: 'DẬT', meaning: 'Xuất sắc, lạc lối, chệch hướng',
+        examples: [{ jp: '逸材', vi: 'Nhân tài xuất chúng' }, { jp: '話が逸脱する。', vi: 'Câu chuyện bị sai lệch.' }],
+        vocab: [
+          { jp: '逸材', reading: 'いつざい', hv: 'DẬT TÀI', vi: 'Nhân tài xuất chúng', ex: 'こんな素晴らしい逸材はなかなかない。' },
+          { jp: '逸脱', reading: 'いつだつ', hv: 'DẬT DẬT', vi: 'Sai lệch, chệch hướng', ex: '話が逸脱する。' }
+        ],
+        extras: [{ tag: '音', text: 'イツ' }, { tag: '訓', text: 'それる、そらす' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.12', kanji: '民', reading: 'On: ミン • Kun: たみ', hanViet: 'DÂN', meaning: 'Dân, nhân dân',
+        examples: [{ jp: '国民性', vi: 'Tính dân tộc' }, { jp: '民主主義', vi: 'Chủ nghĩa dân chủ' }],
+        vocab: [
+          { jp: '民意', reading: 'みんい', hv: 'DÂN Ý', vi: 'Ý kiến của dân, lòng dân', ex: '日本は政治に民意が反映されやすい。' },
+          { jp: '国民性', reading: 'こくみんせい', hv: 'QUỐC DÂN TÍNH', vi: 'Tính dân tộc', ex: '国民性' },
+          { jp: '移民', reading: 'いみん', hv: 'DI DÂN', vi: 'Dân di cư, nhập cư', ex: '移民を受け入れる。' },
+          { jp: '民主主義', reading: 'みんしゅしゅぎ', hv: 'DÂN CHỦ CHỦ NGHĨA', vi: 'Chủ nghĩa dân chủ', ex: '民主主義' },
+          { jp: '民間企業', reading: 'みんかんきぎょう', hv: 'DÂN GIAN XÍ NGHIỆP', vi: 'Doanh nghiệp tư nhân', ex: '民間企業で働く。' }
+        ],
+        extras: [{ tag: '音', text: 'ミン' }, { tag: '訓', text: 'たみ' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.12', kanji: '眠', reading: 'On: ミン • Kun: ねむる / ねむい', hanViet: 'MIÊN', meaning: 'Ngủ, buồn ngủ',
+        examples: [{ jp: '睡眠不足', vi: 'Thiếu ngủ' }, { jp: '仮眠をとる。', vi: 'Chợp mắt.' }],
+        vocab: [
+          { jp: '睡眠不足', reading: 'すいみんぶそく', hv: 'THỤY MIÊN BẤT TÚC', vi: 'Thiếu ngủ', ex: '睡眠不足' },
+          { jp: '仮眠', reading: 'かみん', hv: 'GIẢ MIÊN', vi: 'Chợp mắt, ngủ trưa ngắn', ex: '仮眠をとる。' },
+          { jp: '居眠り', reading: 'いねむり', hv: 'CƯ MIÊN', vi: 'Ngủ gật', ex: '授業の間に居眠りした。' }
+        ],
+        extras: [{ tag: '音', text: 'ミン' }, { tag: '訓', text: 'ねむる、ねむい' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.12', kanji: '罠', reading: 'On: — • Kun: わな', hanViet: 'MÂN', meaning: 'Cái bẫy',
+        examples: [{ jp: '罠', vi: 'Cái bẫy' }],
+        vocab: [],
+        extras: [{ tag: '訓', text: 'わな' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.13', kanji: '祭', reading: 'On: サイ • Kun: まつる / まつり', hanViet: 'TẾ', meaning: 'Lễ hội, thờ cúng',
+        examples: [{ jp: '祭日', vi: 'Ngày lễ' }, { jp: '文化祭', vi: 'Lễ hội văn hóa' }],
+        vocab: [
+          { jp: '祭日', reading: 'さいじつ', hv: 'TẾ NHẬT', vi: 'Ngày lễ', ex: '祭日' },
+          { jp: '文化祭', reading: 'ぶんかさい', hv: 'VĂN HÓA TẾ', vi: 'Lễ hội văn hóa', ex: '文化祭が行われる。' }
+        ],
+        extras: [{ tag: '音', text: 'サイ' }, { tag: '訓', text: 'まつる、まつり' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.13', kanji: '察', reading: 'On: サツ • Kun: —', hanViet: 'SÁT', meaning: 'Quan sát, điều tra, khám',
+        examples: [{ jp: '警察署', vi: 'Sở Cảnh sát' }, { jp: '診察', vi: 'Khám bệnh' }],
+        vocab: [
+          { jp: '警察署', reading: 'けいさつしょ', hv: 'CẢNH SÁT THỰ', vi: 'Sở Cảnh sát', ex: '警察署' },
+          { jp: '考察', reading: 'こうさつ', hv: 'KHẢO SÁT', vi: 'Khảo sát, xem xét kỹ lưỡng', ex: '原因を考察する。' },
+          { jp: '診察', reading: 'しんさつ', hv: 'CHẨN SÁT', vi: 'Khám bệnh', ex: '今日はいつもと違うお医者さんが診察してくれた。' },
+          { jp: '観察', reading: 'かんさつ', hv: 'QUAN SÁT', vi: 'Quan sát, thị sát', ex: '観察する' }
+        ],
+        extras: [{ tag: '音', text: 'サツ' }]
+      },
+      {
+        tag: 'Dũng Mori • Tr.13', kanji: '際', reading: 'On: サイ • Kun: きわ', hanViet: 'TẾ', meaning: 'Ranh giới, dịp, lúc, quốc tế',
+        examples: [{ jp: '国際結婚', vi: 'Kết hôn quốc tế' }, { jp: '交際', vi: 'Giao tế, hẹn hò' }],
+        vocab: [
+          { jp: '交際', reading: 'こうさい', hv: 'GIAO TẾ', vi: 'Giao tế, hẹn hò', ex: '彼と交際している。' },
+          { jp: '国際結婚', reading: 'こくさいけっこん', hv: 'QUỐC TẾ KẾT HÔN', vi: 'Kết hôn với người nước ngoài', ex: '国際結婚' }
+        ],
+        extras: [{ tag: '音', text: 'サイ' }, { tag: '訓', text: 'きわ' }]
+      }
     ];
 
     const allStudyData = [
@@ -496,6 +591,45 @@
       if (currentDeck === 'dungmori') return allStudyData.filter(d => d.deck === 'dungmori');
       if (currentDeck === 'all') return allStudyData;
       return allStudyData.filter(d => d.deck === 'mimi');
+    }
+
+    // Chuyển đổi dữ liệu cho Flashcard & Trắc nghiệm:
+    // Với Kanji Dũng Mori, tách các từ vựng gạch chân kèm theo thành từng thẻ/câu hỏi
+    // (mặt trước Kanji, mặt sau Hiragana + Hán Việt + nghĩa tiếng Việt) giống Mimi N2.
+    function getStudyItems(deck = currentDeck) {
+      const source = deck === 'dungmori'
+        ? allStudyData.filter(d => d.deck === 'dungmori')
+        : deck === 'all'
+          ? allStudyData
+          : allStudyData.filter(d => d.deck === 'mimi');
+
+      const items = [];
+      source.forEach(item => {
+        if (item.deck === 'dungmori' && Array.isArray(item.vocab) && item.vocab.length > 0) {
+          item.vocab.forEach((v, idx) => {
+            items.push({
+              uid: `${item.uid}-v${idx + 1}`,
+              num: item.num,
+              tag: `${item.tag} • ${item.kanji} (${item.hanViet})`,
+              kanji: v.jp,
+              reading: v.reading,
+              hanViet: v.hv || item.hanViet,
+              meaning: v.vi,
+              examples: v.ex
+                ? [{ jp: v.ex, vi: v.vi }]
+                : (item.examples || []),
+              extras: [
+                { tag: 'Kanji gốc', text: `${item.kanji} (${item.reading}) — ${item.meaning}` },
+                ...(item.extras || [])
+              ],
+              vocab: []
+            });
+          });
+        } else {
+          items.push(item);
+        }
+      });
+      return items;
     }
 
     function safeGetStorage(key, fallback) {
@@ -659,12 +793,12 @@
       const desc = document.getElementById('listDesc');
       if (currentDeck === 'dungmori') {
         sub.textContent = 'Kanji Dũng Mori N2';
-        heading.textContent = 'Danh sách Kanji Dũng Mori N2';
-        desc.textContent = 'Âm Hán Việt, Âm On/Kun, từ ghép & ví dụ mẫu (đã cập nhật tr.8, 12, 13).';
+        heading.textContent = 'Kanji Dũng Mori N2 (kèm từ vựng & ví dụ)';
+        desc.textContent = 'Mỗi chữ Kanji đã gộp sẵn từ vựng gạch chân, Hiragana, Hán Việt và ví dụ trong cùng một ô.';
       } else if (currentDeck === 'all') {
-        sub.textContent = 'Mimi + Dũng Mori N2';
-        heading.textContent = 'Danh sách tổng hợp (Mimi + Dũng Mori)';
-        desc.textContent = 'Học chung cả từ vựng Mimi kara Oboeru và Kanji Dũng Mori.';
+        sub.textContent = 'Mimi + Dũng Mori';
+        heading.textContent = 'Danh sách tổng hợp';
+        desc.textContent = 'Gồm từ vựng Mimi N2 và Kanji Dũng Mori (kèm từ vựng).';
       } else {
         sub.textContent = 'Unit 01–02';
         heading.textContent = 'Danh sách từ vựng (chữ to)';
@@ -674,7 +808,7 @@
 
     function switchDeck(deck) {
       currentDeck = deck;
-      fcList = [...getActiveData()];
+      fcList = [...getStudyItems(deck)];
       fcIdx = 0;
       updateHeaderMeta();
       renderList();
@@ -688,6 +822,32 @@
       const isBm = bookmarks.includes(uid) || bookmarks.includes(item.num);
       const safeKanji = escapeJs(item.kanji);
       const badgeLabel = item.tag || `#${item.num}`;
+      const vocabHtml = item.vocab && item.vocab.length ? `
+        <div class="rounded-2xl bg-sage-50/70 dark:bg-slate-800/50 border border-sage-200/80 dark:border-slate-700/80 p-3.5 space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wide text-sage-700 dark:text-sage-300">
+            Từ vựng kèm theo (gạch chân)
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.vocab.map(v => `
+              <div class="rounded-xl bg-white dark:bg-slate-900 border border-sage-100 dark:border-slate-800 p-3 flex items-start justify-between gap-2">
+                <div class="space-y-0.5">
+                  <div class="flex items-baseline gap-2 flex-wrap">
+                    <span class="font-jp text-lg font-extrabold text-slate-900 dark:text-white">${v.jp}</span>
+                    <span class="font-jp text-xs font-bold text-sage-700 dark:text-sage-300">${v.reading}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sage-100 dark:bg-slate-800 text-sage-700 dark:text-sage-300">${v.hv}</span>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">${v.vi}</p>
+                  ${v.ex ? `<p class="font-jp text-xs text-slate-500 dark:text-slate-400">${v.ex}</p>` : ''}
+                </div>
+                <button type="button" onclick="speakText('${escapeJs(v.jp)}')" aria-label="Nghe từ vựng" class="shrink-0 w-8 h-8 rounded-lg bg-sage-100 dark:bg-slate-800 text-sage-700 dark:text-sage-200 flex items-center justify-center">
+                  <i class="fa-solid fa-volume-high text-xs"></i>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
       return `
         <article class="bg-white dark:bg-slate-900 rounded-3xl border border-sage-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-start justify-between gap-3">
@@ -711,6 +871,8 @@
               </button>
             </div>
           </div>
+
+          ${vocabHtml}
 
           <div class="space-y-2.5">
             ${(item.examples || []).map(ex => `
@@ -749,7 +911,12 @@
         v.kanji.toLowerCase().includes(q) ||
         v.reading.toLowerCase().includes(q) ||
         v.hanViet.toLowerCase().includes(q) ||
-        v.meaning.toLowerCase().includes(q)
+        v.meaning.toLowerCase().includes(q) ||
+        (v.vocab || []).some(vb =>
+          vb.jp.toLowerCase().includes(q) ||
+          vb.reading.toLowerCase().includes(q) ||
+          vb.vi.toLowerCase().includes(q)
+        )
       );
       document.getElementById('vocabList').innerHTML = filtered.length
         ? filtered.map(renderCardHtml).join('')
@@ -779,7 +946,13 @@
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">${ex.vi}</p>
         </div>
       `).join('');
-      document.getElementById('fcBackExtras').innerHTML = (item.extras || []).map(ex => `
+      const vocabFcHtml = (item.vocab || []).length
+        ? `<div class="p-3 rounded-xl bg-sage-50/80 dark:bg-slate-800/70 space-y-1">
+             <p class="text-xs font-extrabold text-sage-700 dark:text-sage-300">Từ vựng kèm theo:</p>
+             ${item.vocab.map(v => `<p class="text-xs sm:text-sm"><strong class="font-jp">${v.jp}</strong> (${v.reading}) — ${v.vi}</p>`).join('')}
+           </div>`
+        : '';
+      document.getElementById('fcBackExtras').innerHTML = vocabFcHtml + (item.extras || []).map(ex => `
         <p class="text-xs sm:text-sm"><strong class="text-sage-700 dark:text-sage-300">${ex.tag}:</strong> ${ex.text}</p>
       `).join('');
     }
@@ -787,12 +960,12 @@
     function flipFc() { document.getElementById('fcInner').classList.toggle('rotate-y-180'); }
     function nextFc() { if (fcList.length) { fcIdx = (fcIdx + 1) % fcList.length; renderFc(); } }
     function prevFc() { if (fcList.length) { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFc(); } }
-    function shuffleFc() { fcList = [...getActiveData()].sort(() => Math.random() - 0.5); fcIdx = 0; renderFc(); showToast('Đã trộn thẻ'); }
+    function shuffleFc() { fcList = [...getStudyItems(currentDeck)].sort(() => Math.random() - 0.5); fcIdx = 0; renderFc(); showToast('Đã trộn thẻ'); }
     function speakCurrentFc() { if (fcList[fcIdx]) speakText(fcList[fcIdx].kanji); }
 
     function startQuiz() {
       const val = document.getElementById('quizCount').value;
-      const poolSource = getActiveData();
+      const poolSource = getStudyItems(currentDeck);
       const shuffled = [...poolSource].sort(() => Math.random() - 0.5);
       qPool = val === 'all' ? shuffled : shuffled.slice(0, Math.min(Number(val), shuffled.length));
       qIdx = 0;
@@ -807,7 +980,7 @@
     function renderQuiz() {
       qAnswered = false;
       const cur = qPool[qIdx];
-      const poolSource = getActiveData();
+      const poolSource = getStudyItems(currentDeck);
       document.getElementById('qIndex').textContent = qIdx + 1;
       document.getElementById('qScore').textContent = qScore;
       document.getElementById('qKanji').textContent = cur.kanji;
@@ -837,11 +1010,11 @@
         document.getElementById('qScore').textContent = qScore;
         btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
         ex.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/30 text-sm space-y-1';
-        ex.innerHTML = `<p class="font-extrabold text-emerald-700 dark:text-emerald-300">Chính xác! ${cur.kanji}（${cur.reading}）— ${cur.meaning}</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
+        ex.innerHTML = `<p class="font-extrabold text-emerald-700 dark:text-emerald-300">Chính xác! ${cur.kanji}（${cur.reading} • ${cur.hanViet}）— ${cur.meaning}</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
       } else {
         btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
         ex.className = 'rounded-2xl p-4 border border-rose-200 bg-rose-50 dark:bg-rose-950/30 text-sm space-y-1';
-        ex.innerHTML = `<p class="font-extrabold text-rose-700 dark:text-rose-300">Đáp án đúng: ${cur.kanji}（${cur.reading}）— ${cur.meaning}</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
+        ex.innerHTML = `<p class="font-extrabold text-rose-700 dark:text-rose-300">Đáp án đúng: ${cur.kanji}（${cur.reading} • ${cur.hanViet}）— ${cur.meaning}</p><p>${cur.examples[0]?.jp || ''} — ${cur.examples[0]?.vi || ''}</p>`;
       }
       ex.classList.remove('hidden');
       document.getElementById('qNextBtn').classList.remove('hidden');
@@ -880,6 +1053,7 @@
       updateBmCount();
       switchTab('list');
       renderList();
+      fcList = [...getStudyItems(currentDeck)];
       renderFc();
     });
   </script>
