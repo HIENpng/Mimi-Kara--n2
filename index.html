@@ -117,9 +117,15 @@
           <h2 id="listHeading" class="text-2xl font-extrabold">Danh sách từ vựng (chữ to)</h2>
           <p id="listDesc" class="text-sm text-slate-500 dark:text-slate-400">Đầy đủ ví dụ, 連 (cụm từ), 合 (từ ghép), 関 (liên quan), 類/対.</p>
         </div>
-        <div class="relative sm:w-72">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-          <input id="searchInput" oninput="renderList()" type="text" placeholder="Tìm số, Kanji, nghĩa..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-sage-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <button type="button" id="toggleReadingBtn" onclick="toggleShowReading()" class="px-4 py-2.5 rounded-xl bg-sage-200 dark:bg-slate-800 text-sage-900 dark:text-sage-100 text-sm font-bold flex items-center justify-center gap-2 hover:bg-sage-300 dark:hover:bg-slate-700 transition shrink-0">
+            <i id="toggleReadingIcon" class="fa-solid fa-eye"></i>
+            <span id="toggleReadingText">Ẩn Hiragana</span>
+          </button>
+          <div class="relative sm:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+            <input id="searchInput" oninput="renderList()" type="text" placeholder="Tìm số, Kanji, nghĩa..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-sage-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+          </div>
         </div>
       </div>
       <div id="vocabList" class="space-y-5"></div>
@@ -235,7 +241,13 @@
 
     <!-- ĐÃ LƯU -->
     <section id="tab-bookmarks" class="tab-section hidden space-y-4">
-      <h2 class="text-2xl font-extrabold">Từ đã lưu</h2>
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-2xl font-extrabold">Từ đã lưu</h2>
+        <button type="button" onclick="toggleShowReading()" class="px-4 py-2 rounded-xl bg-sage-200 dark:bg-slate-800 text-sage-900 dark:text-sage-100 text-xs font-bold flex items-center gap-2 hover:bg-sage-300 dark:hover:bg-slate-700 transition">
+          <i class="fa-solid fa-eye reading-eye-icon"></i>
+          <span class="reading-eye-text">Ẩn Hiragana</span>
+        </button>
+      </div>
       <div id="bmList" class="space-y-4"></div>
     </section>
 
@@ -419,7 +431,7 @@
       { num: 174, kanji: '傾く', reading: 'かたむく', hanViet: 'KHUYNH', meaning: 'Nghiêng, đổ, ngả về', examples: [{ jp: '地震で塀が傾いてしまった。', vi: 'Tường nghiêng do động đất.' }], extras: [] },
       { num: 175, kanji: '傾ける', reading: 'かたむける', hanViet: 'KHUYNH', meaning: 'Nghiêng, lắng nghe, dồn', examples: [{ jp: 'びんを傾けて中身を出した。', vi: 'Nghiêng chai đổ ra.' }], extras: [] },
       { num: 176, kanji: '裏返す', reading: 'うらがえす', hanViet: 'LÍ PHẢN', meaning: 'Lật ngược', examples: [{ jp: '裏返して机の上に置いてください。', vi: 'Lật ngược đặt lên bàn.' }], extras: [] },
-      { num: 177, kanji: '散らかる', reading: 'ちらかる', hanViet: 'TÁN', meaning: 'Rơi vãi bừa bộn', examples: [{ jp: '兄の部屋はいつも散らかりっている。'.replace('かりっている', 'かっている'), vi: 'Phòng anh tôi lúc nào cũng bừa bộn.' }], extras: [] },
+      { num: 177, kanji: '散らかる', reading: 'ちらかる', hanViet: 'TÁN', meaning: 'Rơi vãi bừa bộn', examples: [{ jp: '兄の部屋はいつも散らかっている。', vi: 'Phòng anh tôi lúc nào cũng bừa bộn.' }], extras: [] },
       { num: 178, kanji: '散らかす', reading: 'ちらかす', hanViet: 'TÁN', meaning: 'Làm bừa bãi, lung tung', examples: [{ jp: '部屋に雑誌が散らかしてある。', vi: 'Tạp chí bày bừa trong phòng.' }], extras: [] },
       { num: 179, kanji: '散らばる', reading: 'ちらばる', hanViet: 'TÁN', meaning: 'Rải rác mỗi nơi 1 ít', examples: [{ jp: '路上にゴミが散らばっている。', vi: 'Rác bay lung tung trên đường.' }], extras: [] },
       { num: 180, kanji: '刻む', reading: 'きざむ', hanViet: 'KHẮC', meaning: 'Thái, khắc, ghi nhớ', examples: [{ jp: 'キャベツを刻んでいためる。', vi: 'Thái bắp cải rồi xào.' }], extras: [] },
@@ -587,15 +599,14 @@
     ];
 
     let currentDeck = 'mimi';
+    let showReading = true;
+
     function getActiveData() {
       if (currentDeck === 'dungmori') return allStudyData.filter(d => d.deck === 'dungmori');
       if (currentDeck === 'all') return allStudyData;
       return allStudyData.filter(d => d.deck === 'mimi');
     }
 
-    // Chuyển đổi dữ liệu cho Flashcard & Trắc nghiệm:
-    // Với Kanji Dũng Mori, tách các từ vựng gạch chân kèm theo thành từng thẻ/câu hỏi
-    // (mặt trước Kanji, mặt sau Hiragana + Hán Việt + nghĩa tiếng Việt) giống Mimi N2.
     function getStudyItems(deck = currentDeck) {
       const source = deck === 'dungmori'
         ? allStudyData.filter(d => d.deck === 'dungmori')
@@ -661,6 +672,29 @@
     let qIdx = 0;
     let qScore = 0;
     let qAnswered = false;
+
+    function updateReadingToggleUI() {
+      const icon = document.getElementById('toggleReadingIcon');
+      const text = document.getElementById('toggleReadingText');
+      if (icon) icon.className = showReading ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+      if (text) text.textContent = showReading ? 'Ẩn Hiragana' : 'Hiện Hiragana';
+
+      document.querySelectorAll('.reading-eye-icon').forEach(el => {
+        el.className = `fa-solid ${showReading ? 'fa-eye' : 'fa-eye-slash'} reading-eye-icon`;
+      });
+      document.querySelectorAll('.reading-eye-text').forEach(el => {
+        el.textContent = showReading ? 'Ẩn Hiragana' : 'Hiện Hiragana';
+      });
+    }
+
+    function toggleShowReading() {
+      showReading = !showReading;
+      safeSetStorage('mimi_n2_show_reading', showReading);
+      updateReadingToggleUI();
+      renderList();
+      renderBookmarks();
+      showToast(showReading ? 'Đã hiện Hiragana' : 'Đã ẩn Hiragana');
+    }
 
     function loadVoices() {
       try {
@@ -833,7 +867,7 @@
                 <div class="space-y-0.5">
                   <div class="flex items-baseline gap-2 flex-wrap">
                     <span class="font-jp text-lg font-extrabold text-slate-900 dark:text-white">${v.jp}</span>
-                    <span class="font-jp text-xs font-bold text-sage-700 dark:text-sage-300">${v.reading}</span>
+                    ${showReading ? `<span class="font-jp text-xs font-bold text-sage-700 dark:text-sage-300">${v.reading}</span>` : ''}
                     <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sage-100 dark:bg-slate-800 text-sage-700 dark:text-sage-300">${v.hv}</span>
                   </div>
                   <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">${v.vi}</p>
@@ -858,7 +892,7 @@
               </div>
               <div class="flex items-baseline gap-3 flex-wrap mt-2">
                 <h3 class="font-jp text-4xl sm:text-5xl font-black tracking-wide">${item.kanji}</h3>
-                <span class="font-jp text-xl sm:text-2xl font-bold text-sage-700 dark:text-sage-300">${item.reading}</span>
+                ${showReading ? `<span class="font-jp text-xl sm:text-2xl font-bold text-sage-700 dark:text-sage-300">${item.reading}</span>` : ''}
               </div>
               <p class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100 mt-1">${item.meaning}</p>
             </div>
@@ -1045,6 +1079,8 @@
         document.documentElement.classList.add('dark');
         document.getElementById('themeIcon').className = 'fa-solid fa-sun';
       }
+      showReading = safeGetStorage('mimi_n2_show_reading', true);
+      updateReadingToggleUI();
       loadVoices();
       if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
         window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
